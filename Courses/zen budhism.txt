@@ -1,0 +1,1699 @@
+Here is the full restructured course:
+
+---
+
+```
+title = "Foundations of Zen"
+subtitle = "Understanding what Zen is, where it came from, and the nature of your own mind."
+```
+
+---
+
+```
+title = "What Is Zen?"
+subtitle = "Why Zen feels different from every other teaching you have encountered."
+```
+
+```
+MindCard(
+    title = "The Finger Pointing at the Moon",
+    content = """
+        Zen has a famous saying: the finger pointing at the moon is not the moon.
+
+        Words, books, and explanations can point you toward something real.
+        But they are never the thing itself.
+
+        Zen is not a collection of ideas to memorize.
+        It is a direct experience to be lived.
+
+        This course will use words to point you in a direction.
+        But Zen always asks you to look beyond the words.
+
+        Analogy: 🌕 If someone points at the moon and you stare at their finger, you miss the moon entirely. Zen asks you to look where the finger is pointing.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "So What Is Zen, Then?",
+    content = """
+        Zen is a tradition within Buddhism that emphasizes direct experience over theory.
+
+        It does not ask you to believe in a long list of doctrines.
+        It asks you to sit down, pay attention, and see clearly.
+
+        The word Zen comes from the Chinese word Chan,
+        which itself comes from the Sanskrit word Dhyana, meaning meditation.
+
+        At its heart, Zen is a practice of waking up to reality as it actually is,
+        not as we imagine, fear, or wish it to be.
+
+        Analogy: 🪟 Most of us look at life through a dirty window. Zen is the practice of cleaning the window, not replacing the view.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "Zen Is Not a Religion in the Usual Sense",
+    content = """
+        You do not need to convert to anything to practice Zen.
+        You do not need to believe in God, gods, or supernatural forces.
+
+        Many Zen practitioners are also Christians, Jews, atheists, or simply curious people.
+        Zen does not conflict with most of these paths because it is not primarily about belief.
+
+        It is about attention.
+        About presence.
+        About seeing what is actually here.
+
+        Analogy: 🏋️ Going to the gym does not require you to believe in a particular religion. It is a practice that changes you through doing. Zen is the same.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "Why Zen Feels Strange at First",
+    content = """
+        Zen often uses paradoxes, strange stories, and even silence to teach.
+        A student asks a deep question and the teacher responds by offering tea.
+        A monk asks what is Buddha and the master replies three pounds of flax.
+
+        This is not nonsense. It is deliberate.
+
+        Our minds love to grab onto concepts and feel like they understand something.
+        Zen deliberately frustrates that habit.
+        It wants you to experience understanding, not just think about it.
+
+        Analogy: 🔑 You cannot describe the taste of an orange to someone who has never eaten one. Zen knows this, and so it constantly pushes you past description into experience.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "It Begins with the Buddha",
+    content = """
+        Zen traces its roots to Siddhartha Gautama, the historical Buddha,
+        who lived in northern India around 500 BCE.
+
+        Siddhartha was a prince who had everything the world could offer.
+        But he was deeply troubled by suffering. By aging, sickness, and death.
+
+        He left his palace, spent years searching, and eventually sat down under a tree,
+        determined not to rise until he understood the nature of suffering.
+
+        What he discovered that night is the foundation of all Buddhism, including Zen.
+
+        Analogy: 🌱 Every massive tree begins as a single seed. Zen is a vast tradition, but it all began with one man sitting down and refusing to look away from reality.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "The Flower Sermon",
+    content = """
+        There is a story that defines the very beginning of Zen.
+
+        One day, the Buddha gathered his monks for a teaching.
+        Instead of speaking, he simply held up a single flower and said nothing.
+
+        All the monks sat in confusion, waiting for words.
+        Only one monk, Mahakasyapa, looked at the flower and smiled quietly.
+
+        The Buddha saw this and said: what cannot be spoken, I have given to Mahakasyapa.
+
+        This silent transmission, from heart to heart, beyond words, is the spirit of Zen.
+
+        Analogy: 💐 Sometimes the deepest understanding between two people happens in silence. A glance, a pause, a shared moment. Zen was born in one of those moments.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "Bodhidharma Carries Zen to China",
+    content = """
+        Around the 5th or 6th century CE, a monk named Bodhidharma
+        traveled from India to China.
+
+        He is considered the founder of Chan Buddhism, the Chinese form of Zen.
+
+        The Chinese Emperor asked Bodhidharma about the merit he had earned
+        by building temples and supporting monks.
+        Bodhidharma replied: no merit whatsoever.
+
+        The emperor asked: who is standing before me?
+        Bodhidharma replied: I don't know.
+
+        This was not rudeness. It was a teaching about the nature of self.
+
+        Analogy: 🧱 Bodhidharma carried a seed across a mountain range and planted it in new soil. The tree that grew looked different, but the seed was the same.
+    """.trimIndent()
+)
+```
+
+---
+
+```
+title = "The Roots and the Spread of Zen"
+subtitle = "How Zen traveled from India across Asia and eventually into the world."
+```
+
+```
+MindCard(
+    title = "From China to Japan",
+    content = """
+        Zen continued to grow and evolve in China, developing its distinct character:
+        direct, spare, and deeply practical.
+
+        In the 12th and 13th centuries, Japanese monks traveled to China to study.
+        They returned home and planted Zen in Japan, where it flowered into
+        what most people in the world now recognize as Zen.
+
+        Two major schools developed in Japan.
+
+        Rinzai Zen emphasizes intense koan practice and sudden insight.
+        Soto Zen emphasizes quiet sitting meditation called shikantaza, meaning just sitting.
+
+        Both schools are alive and active in the world today.
+
+        Analogy: 🌊 Zen is a river that began in India, flowed through China, and branched into Japan. The water is the same, but the landscape shaped how it moved.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "Zen Comes to the West",
+    content = """
+        In the 20th century, Zen began traveling westward.
+
+        D.T. Suzuki, a Japanese scholar, wrote extensively about Zen in English
+        and introduced it to Western thinkers, artists, and seekers.
+
+        The Beat Generation writers like Jack Kerouac and Allen Ginsberg
+        were captivated by Zen's freedom and directness.
+
+        Then came teachers like Shunryu Suzuki, who founded the San Francisco
+        Zen Center in 1962, and Thich Nhat Hanh, who brought Zen-influenced
+        mindfulness to millions worldwide.
+
+        Today, Zen is practiced in every corner of the world.
+
+        Analogy: 🌍 Great ideas do not stay in one place forever. Zen, like music or fire, spread because what it points to is universally human.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "Beginner's Mind",
+    content = """
+        Shunryu Suzuki wrote one of the most quoted lines in all of Zen:
+
+        In the beginner's mind there are many possibilities.
+        In the expert's mind there are few.
+
+        The more we think we know something, the less open we are to seeing it freshly.
+        Zen asks us to approach every moment, every breath, every experience
+        as if we are encountering it for the first time.
+
+        Analogy: 🍵 A cup that is already full cannot receive any more tea. A beginner's mind is an empty cup, always ready to receive.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "What We Lose When We Think We Know",
+    content = """
+        Think about the last time you ate an apple.
+        Did you really taste it?
+        Or did your mind say: apple, familiar, next thought?
+
+        Our minds are extraordinarily efficient at categorizing and moving on.
+        This saves us time, but it means we stop actually experiencing life.
+
+        We replace the direct experience of things with our mental labels for them.
+
+        Beginner's mind tries to taste the apple again, every time.
+
+        Analogy: 🎵 A professional musician once said he envied beginners hearing Beethoven for the first time. That first hearing, totally open, totally available, is beginner's mind.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "Beginner's Mind in Practice",
+    content = """
+        You do not have to be new to something to have beginner's mind.
+        A Zen master with 40 years of practice can have it.
+        A child picking up a book for the first time naturally has it.
+
+        The question is whether you choose to meet this moment as if it is new.
+
+        When you wash dishes tonight, are you washing these particular dishes
+        with warm water running over your specific hands right now?
+        Or are you doing the dishes, mentally somewhere else entirely?
+
+        Beginner's mind is not naivety.
+        It is the radical act of showing up fully to what is actually happening.
+
+        Analogy: 🌅 The sun rises every morning. A person with beginner's mind sees it as breathtaking every time. A person without it has seen a sunrise before, and keeps scrolling their phone.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "Monkey Mind",
+    content = """
+        Buddhist teachers have long described the ordinary human mind as monkey mind.
+
+        Picture a monkey in a tree: constantly jumping from branch to branch,
+        grabbing at this, dropping that, never settling, always in motion.
+
+        Your mind, if you observe it honestly, does the same thing.
+
+        Right now, as you read this, part of your mind is probably also
+        thinking about something that happened earlier,
+        planning what to say to someone,
+        or wondering what to eat later.
+
+        This is monkey mind. Endless, restless, leaping movement.
+
+        Analogy: 🐒 Your thoughts are like monkeys in a jungle. You are not the monkeys. But until you practice, you forget that and just get swept along with them.
+    """.trimIndent()
+)
+```
+
+---
+
+```
+title = "The Nature of Mind"
+subtitle = "Zen's deepest teaching about what your mind actually is."
+```
+
+```
+MindCard(
+    title = "We Are Not Our Thoughts",
+    content = """
+        Here is one of the most liberating ideas in all of Zen:
+
+        You are not your thoughts.
+
+        Thoughts arise, float through your mind, and disappear.
+        You are the awareness in which those thoughts appear.
+
+        You are not the monkey. You are the space of the jungle in which the monkey moves.
+
+        Most of us never notice this distinction because we are so identified with our thoughts.
+        We believe whatever we think. We react to our thoughts as if they are reality.
+
+        Zen practice begins to create a gap between you and your thoughts.
+        In that gap, enormous freedom becomes possible.
+
+        Analogy: 🌤 Clouds pass through the sky but they are not the sky. Thoughts pass through your mind but they are not you. The sky remains clear even when clouds fill it.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "The Thinking Mind and the Aware Mind",
+    content = """
+        Zen distinguishes between two aspects of mind.
+
+        The thinking mind plans, judges, labels, and narrates. This is the monkey.
+
+        The aware mind simply witnesses everything without grabbing or pushing away.
+        This is the sky.
+
+        Most of us live entirely in the thinking mind.
+        We believe the narrator inside our head is us.
+
+        Zen practice gradually reveals that beneath all the narration is something much quieter:
+        a simple, open, clear awareness that has always been there.
+
+        You do not have to create it. You only have to stop covering it up.
+
+        Analogy: 🪞 A mirror does not choose what to reflect. It simply reflects whatever is there, clearly and without distortion. The aware mind is like a mirror.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "Why Monkey Mind Is Not the Enemy",
+    content = """
+        It might be tempting to think the goal of Zen is to destroy the thinking mind
+        or to achieve a state where thoughts stop entirely.
+
+        This is a common misunderstanding.
+
+        Zen does not ask you to stop thinking.
+        It asks you to stop being unconsciously controlled by your thinking.
+
+        Thoughts will always arise. The monkey will always be a monkey.
+
+        But with practice, you begin to recognize thoughts as events in awareness
+        rather than commands you must obey or truths you must believe.
+
+        The monkey is still there. You just stop chasing it through the jungle.
+
+        Analogy: 🌊 Waves will always form on the ocean surface. The goal is not to flatten the ocean. It is to sink deep enough that the waves no longer toss you around.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "What Were You Before You Were Born?",
+    content = """
+        One of Zen's most famous questions is:
+        What was your original face before your parents were born?
+
+        This is a koan, a question designed not to be answered logically
+        but to be sat with until something opens up.
+
+        Beneath all your identities, before your name, your opinions, your memories,
+        there is something that simply is.
+
+        Zen calls this your Original Mind or Buddha Nature.
+        It is not something you achieve. It is something you already are.
+
+        Analogy: 🌊 You can stir mud into water and make it cloudy. But under all that mud, the water was always clear. Original Mind is the clear water. Practice removes the mud.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "Buddha Nature: Already Complete",
+    content = """
+        The Zen teacher Huang Po said something remarkable:
+        All beings are Buddha from the very beginning.
+
+        This does not mean everyone behaves wisely.
+        It means that at the deepest level of your being, there is already
+        something awake, clear, and whole.
+
+        You are not broken and needing to be fixed.
+        You are not empty and needing to be filled.
+        You are already complete.
+
+        Layers of conditioning, fear, and habit cover this completeness like clouds cover the sun.
+        Zen practice does not create something new in you.
+        It clears away what is covering what was always already there.
+
+        Analogy: ☀️ The sun does not appear only when clouds disappear. It was always shining. We simply could not see it through the clouds.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "Why This Changes How You Practice",
+    content = """
+        If you believe you are fundamentally broken, you practice Zen desperately,
+        grasping at enlightenment like a starving person grasping at food.
+
+        But if you understand that your true nature is already whole,
+        practice becomes something very different.
+
+        It becomes a relaxing into what you already are.
+        A gentle clearing away of what is not truly you.
+
+        This is why in Soto Zen the teaching is sometimes called just sitting.
+        You do not sit to become enlightened.
+        You sit as an expression of enlightenment that is already your nature.
+
+        Analogy: 🏠 You do not build a house to create a home. You clean and open a house that is already there. Zen practice is more like cleaning than constructing.
+    """.trimIndent()
+)
+```
+
+---
+
+---
+
+```
+title = "The Practice"
+subtitle = "Zazen, distraction, movement, and the core teachings that anchor Zen life."
+```
+
+---
+
+```
+title = "Zazen: The Heart of Zen"
+subtitle = "Understanding seated meditation and how to actually do it."
+```
+
+```
+MindCard(
+    title = "Just Sitting",
+    content = """
+        Zazen means seated Zen or more loosely, seated meditation.
+
+        In Soto Zen, the instruction for zazen is sometimes simply: just sit.
+
+        No goal. No destination. No achievement being sought.
+        Simply sitting, fully present, with complete attention.
+
+        This sounds simple. And in a way, it is.
+        But it goes against almost everything our goal-driven minds are used to doing.
+
+        We are used to doing things in order to get somewhere.
+        Zazen asks you to be completely here, with no goal of getting anywhere else.
+
+        Analogy: 🪑 Most of us sit down in order to rest before doing the next thing. Zazen is sitting where sitting itself is the whole point. Nothing before it. Nothing after it. Just this.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "The Basic Posture",
+    content = """
+        The body posture in zazen is not decoration. It is part of the practice.
+
+        You sit with your spine upright but not rigid.
+        Imagine a string gently pulling the top of your head toward the ceiling.
+        Your chin is slightly tucked. Your shoulders are relaxed downward.
+
+        Your hands rest in the cosmic mudra:
+        left hand resting in right hand, thumbs lightly touching to form an oval,
+        held in the lap.
+
+        Eyes are not fully closed and not fully open.
+        They rest at a 45 degree angle, gazing softly at the floor ahead of you.
+
+        Analogy: 🏔 A mountain sits with total stability and total openness at once. The zazen posture tries to embody that quality: firm enough to hold still, open enough to receive everything.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "Sitting Positions",
+    content = """
+        The traditional sitting positions are:
+
+        Full lotus: both feet rest on opposite thighs. Very stable but requires flexibility.
+        Half lotus: one foot rests on the opposite thigh. More accessible.
+        Burmese position: both legs rest on the floor without crossing on the thigh. Excellent for beginners.
+        Seiza: kneeling with a cushion or bench under your hips. Good for those with knee issues.
+        Chair sitting: sitting upright with both feet flat on the floor. Completely valid and fully authentic.
+
+        What matters is that the roots go deep and hold the tree steady.
+        Find what gives you genuine stability.
+
+        Analogy: 🌳 Different trees have different root systems. The position is the root system. Find what gives you deep stability.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "What to Do With the Breath",
+    content = """
+        In most forms of zazen, the breath is your anchor.
+
+        You breathe naturally. You do not control or manipulate the breath.
+        You simply let it do what it does, and you pay attention to it.
+
+        Many traditions begin with counting breaths.
+        You count each exhale: 1, 2, 3, up to 10. Then return to 1.
+
+        When your mind wanders, and it will, you simply return to 1.
+        No frustration. No self-criticism. Just: return to 1.
+
+        This simple act of returning, again and again,
+        is the fundamental movement of Zen practice.
+
+        Analogy: 🎸 Learning a guitar chord means your fingers slip off the strings many times. You do not quit in frustration. You gently place your fingers back. Breath practice is the same.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "How Long Should You Sit?",
+    content = """
+        In formal Zen training, sitting periods are typically 30 to 40 minutes.
+        Intensive retreats called sesshins involve sitting for many hours each day.
+
+        For a beginner, this can feel completely impossible.
+
+        Start with 5 minutes. Truly.
+        Five minutes of genuine attention is more valuable than 40 minutes of squirming frustration.
+
+        Build gradually: 5 minutes for a week, then 10, then 15, then 20.
+        Consistency matters far more than duration.
+
+        A short sit every day will transform your mind over time.
+        A long sit once a month will do very little.
+
+        Analogy: 🏃 A person who runs 10 minutes every morning will become a runner. A person who runs for 3 hours once a month will just feel sore. Small, consistent practice is everything.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "The Mind Will Wander. This Is Normal.",
+    content = """
+        Every beginner shares the same experience.
+
+        You sit down with every intention of focusing on the breath.
+        Within moments, you are planning a conversation, remembering an argument,
+        or composing a shopping list in your head.
+
+        You have not failed. This is simply what minds do.
+
+        The moment of recognizing that your mind has wandered is itself a moment
+        of pure awareness. In that moment, you are awake.
+
+        The practice is not to stop thoughts.
+        It is to notice when you have been carried away and return, gently, to the breath.
+
+        Analogy: 🪁 A kite will always be pulled by the wind. Your job is not to stop the wind. Your job is to hold the string and bring the kite back each time it drifts.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "The Two Mistakes",
+    content = """
+        When thoughts arise in meditation, people tend to make one of two mistakes.
+
+        The first mistake is fighting thoughts: trying to push them away,
+        getting angry at them, feeling like a failure because of them.
+        This creates more mental turbulence, not less.
+
+        The second mistake is following thoughts: getting pulled into the story,
+        chasing one thought to the next until you have traveled mentally somewhere else entirely.
+
+        Zen instructs you to do neither.
+
+        When a thought arises, simply notice it. Label it: thinking.
+        Then, without drama, return your attention to the breath.
+
+        Analogy: 🚶 Imagine you are walking a path. Thoughts are like attractive storefronts on either side. You do not have to go inside every one. You simply notice them and keep walking.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "Returning Is the Practice",
+    content = """
+        There is a profound teaching hidden inside the simple act of returning to the breath.
+
+        Every time you notice you have wandered and bring your attention back,
+        you are exercising a kind of mental muscle.
+        That muscle is awareness itself.
+
+        A beginner might return to the breath 200 times in a 20-minute sit.
+        This is not 200 failures. It is 200 repetitions of practice.
+
+        Over time, the gap between wandering and noticing shortens.
+        The return becomes quicker, more natural, less effortful.
+
+        This is progress in Zen.
+
+        Analogy: 💪 Every time you lift a weight, your muscle grows slightly stronger. Every time you return to the breath from distraction, your awareness grows slightly clearer. The distraction is the weight.
+    """.trimIndent()
+)
+```
+
+---
+
+```
+title = "Movement, Impermanence, and the Self"
+subtitle = "Walking meditation and the two most fundamental teachings in all of Buddhism."
+```
+
+```
+MindCard(
+    title = "Kinhin: Walking Meditation",
+    content = """
+        Kinhin, or walking meditation, is a formal Zen practice that
+        bridges sitting stillness and moving activity.
+
+        Between periods of zazen, practitioners walk slowly and mindfully,
+        maintaining the same quality of attention cultivated while sitting.
+
+        In kinhin, practitioners walk in a slow circle.
+        Each step is taken slowly, often one step per breath.
+        The eyes are slightly downcast. The attention stays with the body moving,
+        the breath flowing, the feet touching the floor.
+
+        Every step is a complete act. The goal is not to reach the other side of the room.
+        The goal is to be entirely in each single step.
+
+        Analogy: 🐢 We usually walk to get somewhere. Kinhin is learning to walk the way a turtle lives: fully, completely, without rushing.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "Bringing Practice Into Daily Life",
+    content = """
+        The deeper purpose of kinhin is to show you that formal sitting practice
+        is not separate from the rest of your life.
+
+        After sitting and walking in meditation, you begin to notice:
+        Can I do the dishes with this same attention?
+        Can I listen to someone speak with this quality of presence?
+        Can I climb the stairs with the same awareness I bring to each kinhin step?
+
+        The cushion and the meditation hall are training grounds.
+        Your actual life, in all its ordinary messy detail, is the real dojo.
+
+        Analogy: 🎓 A music student practices scales in private so they can play beautifully in public. Zazen and kinhin are the scales. Your life is the concert.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "Everything Changes",
+    content = """
+        Buddhism and Zen place one insight at the center of all teaching:
+        everything that exists is in constant flux.
+
+        Nothing stays the same. Not your body, not your relationships,
+        not your thoughts, not your feelings, not the world around you.
+
+        The Sanskrit word for this is anicca, meaning impermanence.
+
+        The ancient Greek philosopher Heraclitus said:
+        you cannot step into the same river twice.
+        By the time you lift your foot and step back in,
+        the water is different. The riverbed has shifted. You have changed.
+
+        Analogy: 🌸 Cherry blossoms bloom for only about two weeks each year. People travel hundreds of miles to see them precisely because they do not last. The impermanence is part of the beauty.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "Why Impermanence Causes Suffering",
+    content = """
+        If everything changes, then everything we cling to will eventually be taken from us.
+
+        We cling to pleasant experiences, wanting them to last.
+        We push away unpleasant experiences, wanting them to end sooner.
+        We try to hold on to people, health, youth, success, comfort.
+
+        But nothing cooperates. Everything moves. Everything ends.
+
+        The Buddha taught that this clinging and resistance in the face of inevitable change
+        is the root cause of human suffering.
+
+        Not change itself. Our relationship to change.
+
+        Analogy: 🤜 Imagine trying to hold a river in your hands. The tighter you squeeze, the faster the water escapes. Our clinging to impermanent things works exactly the same way.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "Impermanence as Liberation",
+    content = """
+        If everything is impermanent, then your worst moments will also pass.
+        Your pain, your grief, your confusion, your loneliness: none of it is permanent.
+
+        And the insight goes even deeper.
+
+        If you stop trying to freeze pleasurable experiences and simply enjoy them while they are here,
+        they become far more vivid and precious.
+
+        A sunset is beautiful partly because it lasts only minutes.
+        A friendship is precious partly because it will not last forever.
+
+        Impermanence, fully accepted, transforms from a source of suffering
+        into a source of profound appreciation for what is here right now.
+
+        Analogy: 🕯 A candle flame is only beautiful because it flickers and will one day go out. Eternal, unchanging light would stop being noticed. Our lives are candle flames.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "No-Self: What Do You Mean When You Say I?",
+    content = """
+        Try this: point to yourself.
+
+        Most people point to their chest or their face.
+        Now ask: what exactly are you pointing at?
+
+        Your body? But your cells are completely replaced every few years.
+        Your thoughts? But they come and go constantly.
+        Your memories? But they are not always accurate.
+        Your personality? But that has changed significantly from who you were as a child.
+
+        Zen asks: what is this I that you are so sure of?
+
+        This investigation is not meant to be frightening. It is meant to be freeing.
+
+        Analogy: 🔦 We assume there is a solid me at the center of our experience. But just like a beam of light is made of countless particles, the self might not be what it appears.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "You Are Made of Non-You",
+    content = """
+        The Vietnamese Zen master Thich Nhat Hanh uses the word interbeing
+        to describe what no-self is actually pointing at.
+
+        Look at a piece of paper.
+        In it, you can see the cloud that rained on the tree, the sun that fed it,
+        the logger who cut it, the food that fed the logger, the rain that grew the food.
+
+        The paper is made entirely of non-paper elements.
+
+        Now look at yourself.
+        Your body is made of food. Food is made of sun and soil and water.
+        Your thoughts are shaped by language you were taught by others.
+
+        You are made entirely of non-you elements.
+
+        Analogy: 🌊 A wave thinks it is separate from the ocean. But the wave is the ocean, temporarily taking one shape. We are like waves.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "What Falls Away When the Self Loosens",
+    content = """
+        When we hold tightly to a fixed idea of ourselves,
+        we spend enormous energy defending, protecting, and maintaining that image.
+
+        We are hurt when criticized because I am being attacked.
+        We are afraid of failure because I might be seen as inadequate.
+        We are lonely because I am separate from others.
+
+        As Zen practice softens that rigid self-concept, something remarkable happens.
+
+        The energy spent defending a self that was never as solid as it seemed
+        becomes available for other things: compassion, creativity, genuine connection.
+
+        You do not disappear. But the walls you thought defined you become more permeable.
+
+        Analogy: 🧊 Ice is water that has become rigid and separate. When ice melts, it does not disappear. It becomes water again, able to flow freely. No-self is like melting.
+    """.trimIndent()
+)
+```
+
+---
+
+---
+
+```
+title = "Koans and Community"
+subtitle = "Zen's paradoxical teaching method and the essential role of practicing together."
+```
+
+---
+
+```
+title = "Koans: The Art of the Impossible Question"
+subtitle = "What koans are, how they work, and what the famous ones are pointing at."
+```
+
+```
+MindCard(
+    title = "A Question With No Logical Answer",
+    content = """
+        A koan is a question, statement, or short story given by a Zen teacher
+        to a student as a subject for deep contemplation.
+
+        The most famous koan is: what is the sound of one hand clapping?
+
+        If you try to answer this with logic, you will fail.
+        There is no logical answer. But that is exactly the point.
+
+        Koans are designed to exhaust the logical, conceptual thinking mind
+        and force a different kind of understanding to emerge:
+        direct, immediate, beyond words.
+
+        Analogy: 🔒 A koan is like a lock that no ordinary key can open. Your thinking mind tries key after key and fails. Eventually, something else happens. A different door opens.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "Koans Are Not Riddles",
+    content = """
+        Koans are often mistaken for riddles that have a clever answer.
+
+        They are not riddles.
+
+        A riddle has a logical answer that satisfies the mind.
+        When you hear a riddle's answer, you feel the click of understanding.
+
+        A koan does not click. It opens.
+
+        The resolution of a koan is not an intellectual aha moment.
+        It is more like a softening, a falling away of the part of the mind
+        that was desperately trying to figure it out.
+
+        What remains is a direct, wordless clarity.
+
+        Analogy: 🥚 Trying to explain what an egg tastes like to someone who has never eaten one is impossible. The koan knows this and stops trying to explain. It simply hands you the egg and says: eat.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "Mu: The Greatest Koan",
+    content = """
+        A monk asked Zen master Zhaozhou: does a dog have Buddha Nature?
+        Zhaozhou replied: Mu.
+
+        In Chinese, mu means no or nothing.
+
+        But the student is not being told that dogs lack Buddha Nature.
+        That would just be a theological answer.
+
+        The student is given Mu as a koan to sit with.
+        Not to figure out what it means,
+        but to become it, to inhabit it so completely
+        that the one asking the question and the question itself dissolve.
+
+        Analogy: 🪣 Mu is not an answer in a bucket. It is the instruction to become the ocean itself so that the question of what is in the bucket no longer makes sense.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "What Was Your Face Before Your Parents Were Born?",
+    content = """
+        This koan asks you to find something in yourself that existed before you existed.
+
+        Logically, this is impossible.
+
+        But the koan is not asking about genetics or history.
+        It is asking about your Original Mind, the awareness that is prior to
+        all the identities, names, stories, and conditioning that define you.
+
+        Before you learned your name, before you learned to think in language,
+        before you accumulated opinions and wounds and desires,
+        what was here?
+
+        Something was here. Awareness was here. The koan is pointing at that.
+
+        Analogy: 🪞 When you stand before a mirror, the mirror reflects your face. But what was in the mirror before your face arrived? That empty, open capacity to reflect is what the koan points at.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "If You Meet the Buddha, Kill Him",
+    content = """
+        This is perhaps the most shocking statement in all of Zen.
+        The 9th-century master Linji said it.
+
+        It is not a call to violence. It is a call to radical freedom.
+
+        Do not worship your idea of enlightenment.
+        Do not cling to any concept of the Buddha, or Zen, or practice.
+        Do not make any image into an idol, even a sacred one.
+
+        If your idea of the Buddha is standing between you and direct experience of reality,
+        then your idea must go.
+
+        Zen will not let you replace genuine experience with beautiful concepts,
+        not even concepts about Zen itself.
+
+        Analogy: 🗺 If you become so attached to the map that you refuse to walk the actual terrain, someone needs to take the map away. That is what Linji is doing.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "The Sound of One Hand",
+    content = """
+        The master Hakuin created this now-famous koan:
+
+        You know the sound of two hands clapping.
+        What is the sound of one hand?
+
+        The question is not about acoustics. It is about the nature of experience itself.
+
+        Everything we know is defined by contrast: sound vs silence, self vs other, one vs two.
+        The koan asks: what is there before all contrast? Before comparison? Before division?
+
+        Students have responded in many ways: holding up one hand in silence,
+        making a gesture, saying nothing at all.
+
+        Analogy: 🎶 Music depends on the silence between notes. Remove the silence and you have noise. The koan asks you to find the silence that makes the music possible.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "How Koans Are Used in Practice",
+    content = """
+        In formal Rinzai Zen practice, a teacher assigns a student a koan.
+        The student sits with it during zazen, returning to it again and again.
+
+        The student periodically meets with the teacher in a formal interview called dokusan.
+        The student presents their understanding.
+
+        The teacher will immediately see whether the student has achieved genuine insight
+        or is still operating from conceptual thinking.
+        A merely intellectual answer will be rejected, sometimes dramatically.
+
+        Some students work through hundreds of koans over many years.
+        Each one opens a different door.
+
+        Analogy: 🎓 A koan is a final exam for the part of you that thinks it can understand everything intellectually. It fails you every time until you stop trying to think your way through it.
+    """.trimIndent()
+)
+```
+
+---
+
+```
+title = "The Teacher and the Sangha"
+subtitle = "Why relationship and community are essential, not optional, in Zen."
+```
+
+```
+MindCard(
+    title = "Why a Teacher Matters",
+    content = """
+        In many spiritual traditions, you can read books and practice alone and go quite far.
+
+        Zen has always maintained that a living teacher is essential for genuine transmission.
+
+        This is because Zen's deepest teaching cannot be fully conveyed in words.
+        A teacher can see where you are stuck in ways you cannot see yourself.
+        They can offer a question, a word, or sometimes a silence
+        that breaks something open in a way no book ever could.
+
+        Analogy: 🎻 You can learn a great deal about violin from books and videos. But there is something about watching a master play in person, a direct transmission of posture, feeling, and sound, that no recording fully captures.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "What a Zen Teacher Is Not",
+    content = """
+        A Zen teacher is not a guru who has all the answers and whom you must obey unquestioningly.
+
+        Authentic Zen teachers consistently point away from themselves and toward your own nature.
+
+        A good Zen teacher does not create dependency.
+        They do not place themselves between you and your own direct experience.
+        They create the conditions for you to see for yourself.
+
+        Be cautious of any teacher who encourages you to surrender your own judgment,
+        discourages questions, or demands blind obedience.
+
+        Analogy: 🌱 A good gardener creates the right conditions for a plant to grow. They do not grow the plant for it. A good Zen teacher does the same.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "The Three Jewels",
+    content = """
+        Buddhism identifies three things of ultimate value called the Three Jewels.
+
+        The Buddha: the awakened nature within all beings.
+        The Dharma: the teaching, the truth, the way things actually are.
+        The Sangha: the community of practitioners.
+
+        These three are considered equally precious.
+
+        Not the Buddha alone. Not the Dharma alone.
+        The Sangha is a jewel.
+
+        This tells us something important: practicing in community is not optional.
+        It is considered one of the three most essential elements of the path.
+
+        Analogy: 🔥 A single coal taken from a fire goes cold quickly. But coals together stay warm far longer. A sangha keeps the fire of practice alive in each member.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "What Sangha Provides",
+    content = """
+        Practicing alone has real value. But sangha provides things solo practice cannot.
+
+        Accountability: knowing others are sitting at a particular time pulls you to your cushion
+        on the days motivation fails.
+
+        Mirror: other practitioners reflect your blind spots back to you in ways you cannot see alone.
+
+        Support: the path has difficult seasons. Others who have walked through difficulty
+        can offer real companionship.
+
+        Shared silence: sitting in meditation with others creates a palpable quality of
+        collective presence that is different from sitting alone.
+
+        Analogy: 👣 You can hike a mountain alone. But there is something about hiking with companions that changes the experience: shared struggle, shared views, someone to pull you up when you slip.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "Finding Your Sangha",
+    content = """
+        Sangha does not have to mean a formal Zen center or monastery, though those are valuable.
+
+        It can be a small group of friends who sit together once a week.
+        It can be an online community of practitioners in different countries.
+        It can be a study group that reads Zen texts and discusses them honestly.
+
+        The key quality of a genuine sangha is mutual support on the path
+        toward clarity, compassion, and awakening.
+
+        If you are drawn to practice, seeking community is one of the most
+        important steps you can take.
+
+        Analogy: 🌿 A single plant in a pot survives. But the same plant in a garden with other plants, with shared soil, shared rain, shared light, tends to thrive in a different way.
+    """.trimIndent()
+)
+```
+
+---
+
+---
+
+```
+title = "Living Zen"
+subtitle = "How Zen understanding transforms work, speech, relationships, and awakening itself."
+```
+
+---
+
+```
+title = "Zen in Ordinary Life"
+subtitle = "How Zen transforms the way you work, eat, speak, and listen."
+```
+
+```
+MindCard(
+    title = "The Zen of Ordinary Tasks",
+    content = """
+        In early Zen monasteries, work was considered as important as sitting meditation.
+
+        The great Tang dynasty master Baizhang Huaihai introduced the rule:
+        a day without work is a day without eating.
+
+        This was not about economics. It was about practice.
+
+        Chopping vegetables, sweeping floors, tending the garden, cooking rice:
+        these were not interruptions to Zen practice. They were Zen practice.
+
+        The quality of attention brought to zazen was the same quality
+        expected in every task of the day.
+
+        Analogy: 🧹 Most of us sweep the floor to have a clean floor. A Zen monk sweeps the floor to sweep the floor. The act itself, done with complete presence, is the practice.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "Full Attention Is Full Practice",
+    content = """
+        Think about how you usually do ordinary tasks.
+
+        While washing dishes, you are mentally somewhere else.
+        While eating, you are scrolling your phone.
+        While listening to someone speak, you are formulating your response.
+
+        Zen identifies this split attention as a kind of absence from your own life.
+
+        Full attention to one thing, completely, without the mind wandering elsewhere,
+        is not just productivity advice.
+        It is the same quality as the deepest zazen.
+
+        When you wash a dish with complete attention,
+        the dish is washed. The mind is washed. There is just washing.
+
+        Analogy: 🍵 The Japanese tea ceremony turns a simple act of making tea into a complete meditation. Nothing about the tea itself changes. What changes is the total, unhurried, full attention brought to it.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "Right Speech in Zen",
+    content = """
+        The Buddha included Right Speech in the Eightfold Path.
+
+        Right Speech means speaking truthfully, kindly, at the right time,
+        and only what is helpful.
+
+        Zen adds an additional dimension: awareness of when not to speak.
+
+        Silence in Zen is not emptiness or awkwardness.
+        It is a space in which something genuine can be heard.
+
+        Zen encourages us to notice how much we speak to fill space,
+        to defend ourselves, to be seen,
+        rather than to genuinely communicate.
+
+        Analogy: 🖌 A master painter knows that the unpainted space is as important as the painted area. Silence in speech is like that unpainted space: essential to the whole.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "Saying Nothing Instead of Something False",
+    content = """
+        There is a Zen story of a student who asked a master:
+        what happens after death?
+
+        The master replied: I don't know.
+
+        The student was shocked: but you are a Zen master!
+
+        The master replied: yes, but not a dead one.
+
+        This is not evasion. It is radical honesty.
+        The master refused to fill silence with comforting speculation
+        dressed up as wisdom.
+
+        Zen values the courage to say I don't know
+        over the social comfort of confident-sounding answers to unanswerable questions.
+
+        Analogy: 🌫 Mist on a mountain is honest. It does not pretend to be a clear view. A person who says I don't know when they don't know has the honesty of mist.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "Listening Without Agenda",
+    content = """
+        Most of us listen with our answer already being prepared.
+        We listen just long enough to identify what category this conversation falls into,
+        and then our mind starts composing its response.
+
+        We are not actually hearing the other person.
+        We are hearing a brief sketch of them, filtered through our assumptions.
+
+        Zen practice cultivates the capacity to listen the way you sit in zazen:
+        open, without agenda, without clinging to a particular outcome,
+        present to what is actually being offered.
+
+        This kind of listening is extraordinarily rare and extraordinarily valuable.
+        People can feel when they are truly being heard.
+
+        Analogy: 🪣 Most listening is a bucket that fills as soon as it has an inch of water. Zen listening is an ocean. No matter how much is poured in, it stays clear and open.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "No Separation Between Self and Other",
+    content = """
+        The teaching of no-self has a profound implication for relationships.
+
+        If the boundary between me and you is more permeable than we think,
+        then your suffering is not entirely separate from my suffering.
+        Your joy is not entirely separate from my joy.
+
+        This is the ground of genuine compassion: not feeling sorry for someone from a distance,
+        but recognizing in their experience something that is also yours.
+
+        Dogen wrote: to study the self is to forget the self.
+        To forget the self is to be enlightened by all things.
+
+        As you loosen your grip on a fixed self, you become more available to others.
+
+        Analogy: 🌊 Individual waves may look separate from each other. But beneath the surface, they are all the same ocean. Compassion is the recognition of the shared ocean beneath the separate waves.
+    """.trimIndent()
+)
+```
+
+---
+
+```
+title = "Satori and Awakening"
+subtitle = "What enlightenment actually is, what it is not, and how it unfolds."
+```
+
+```
+MindCard(
+    title = "A Sudden Opening",
+    content = """
+        Satori is a Japanese word often translated as enlightenment or awakening.
+        More precisely, it refers to a sudden insight, a direct experience
+        in which the ordinary conceptual separation between self and world briefly collapses.
+
+        Unlike the gradual accumulation of knowledge, satori is an instantaneous seeing.
+
+        It is often triggered by something entirely ordinary:
+        the sound of a stone striking bamboo,
+        a door slamming,
+        a flower falling from a tree.
+
+        The mind has been softened by practice to the point that
+        ordinary reality breaks through like light through a cracked door.
+
+        Analogy: 💡 You cannot push a light bulb to slowly become brighter. You flip a switch, and the whole room is illuminated at once. Satori is the switch.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "Common Misunderstandings About Enlightenment",
+    content = """
+        Western culture has absorbed many dramatic ideas about enlightenment:
+        a person who permanently floats above ordinary life,
+        who never feels negative emotions,
+        whose personality is dissolved into blissful serenity forever.
+
+        Zen teachers consistently push back against this.
+
+        Authentic Zen teachers who have experienced satori still get angry sometimes.
+        Still feel grief. Still have preferences and opinions.
+        They are not floating above human life.
+
+        They have simply changed their relationship to what arises.
+
+        Analogy: 🌊 An experienced sailor still gets tossed by waves. But they know the sea well enough that they are not terrified, not thrown overboard. They have learned to move with the water.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "Before and After Satori",
+    content = """
+        There is a famous sequence of images in Zen called the Ten Ox-Herding Pictures.
+
+        They tell the story of a person searching for an ox, representing their true nature,
+        finding it, taming it, and ultimately returning to ordinary village life.
+
+        The last image shows the awakened person back in the marketplace,
+        laughing and talking with ordinary people.
+
+        Not residing on a mountaintop. Not separated from ordinary life.
+        But fully in it, fully present, with a quality of ease that was not there before.
+
+        Before enlightenment, chop wood, carry water.
+        After enlightenment, chop wood, carry water.
+        The tasks are the same. The one doing them is changed.
+
+        Analogy: 🌸 A tree that has flowered looks the same as before. But something opened. The flowers are visible to everyone, but the tree is just being a tree.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "Small Openings Along the Way",
+    content = """
+        Not every experience of awakening is a dramatic satori.
+
+        Many practitioners describe smaller openings, brief moments of clarity
+        where the ordinary sense of separation relaxes
+        and something more spacious becomes visible.
+
+        A moment of completely forgetting yourself while watching a sunset.
+        A moment of total presence with someone you love.
+        A moment of complete absorption in a piece of music.
+
+        These are glimpses. Zen practice creates the conditions for more of them.
+
+        Do not wait for a dramatic experience before valuing your practice.
+        Each moment of genuine presence is already an expression of what Zen points toward.
+
+        Analogy: 🌤 You do not need a sky completely clear of clouds to appreciate sunlight. Every break in the clouds is real sunlight. Practice brings more breaks in the clouds.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "Gradual and Sudden: Both Are True",
+    content = """
+        In the 7th century, a legendary contest took place at the monastery of the Fifth Patriarch.
+
+        The head monk wrote: the mind is like a bright mirror, keep polishing it so dust does not collect.
+        This represented the gradual view: awakening comes through patient purification over time.
+
+        An illiterate kitchen worker named Huineng responded:
+        there is no mirror, where could dust collect?
+        This represented the sudden view: Buddha Nature is already completely pure.
+
+        Both perspectives contain genuine wisdom.
+
+        The sudden view protects against treating practice as a self-improvement project.
+        The gradual view protects against complacency.
+
+        Most authentic Zen teachers hold both: you are already whole, and there is still work to be done.
+
+        Analogy: 💎 A diamond buried in the earth is already a diamond. No work of excavation makes it more of a diamond. But without excavation, you may never find it.
+    """.trimIndent()
+)
+```
+
+---
+
+---
+
+```
+title = "Deep Dharma"
+subtitle = "The ethical heart of Zen and its most profound philosophical teachings."
+```
+
+---
+
+```
+title = "Ethics, Compassion, and the Bodhisattva"
+subtitle = "How Zen practice necessarily manifests in how we treat others and the world."
+```
+
+```
+MindCard(
+    title = "Who Is a Bodhisattva?",
+    content = """
+        Mahayana Buddhism, the broader tradition from which Zen emerges,
+        offers an extraordinary ideal: the bodhisattva.
+
+        A bodhisattva is a being who has realized the potential for complete awakening
+        but vows to remain in the world until all beings are free from suffering.
+
+        This is not resignation. It is the highest expression of compassion.
+
+        The understanding that self and other are not ultimately separate
+        means that liberation cannot be purely personal.
+        As long as others suffer, there is still work.
+
+        Analogy: 🚒 A firefighter who has escaped a burning building goes back in because others are still inside. The bodhisattva has seen through the fire and keeps returning anyway, because love does not retreat alone.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "The Four Bodhisattva Vows",
+    content = """
+        In many Zen traditions, practitioners chant these four vows together:
+
+        Sentient beings are numberless; I vow to save them all.
+        Delusions are inexhaustible; I vow to end them all.
+        Dharma gates are boundless; I vow to enter them all.
+        The Buddha's way is unsurpassable; I vow to attain it.
+
+        These vows are deliberately impossible. That is part of the teaching.
+
+        Infinite compassion cannot be completed. It is a direction, not a destination.
+        The vow is not a goal to check off. It is the orientation of an entire life.
+
+        Analogy: 🧭 A compass always points north. You never arrive at north. But the compass is still essential for finding your way. The bodhisattva vows are the compass.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "Compassion Is Not Pity",
+    content = """
+        Zen distinguishes between genuine compassion and its shadow, pity.
+
+        Pity looks down at someone from above and feels sorry for them.
+        It maintains the separation between the one who suffers and the observer.
+
+        Compassion, karuna in Sanskrit, recognizes shared nature.
+        It is not feeling sorry for someone from a safe distance.
+        It is being willing to enter their reality fully.
+
+        Zen practice, by loosening the rigid boundaries of self,
+        naturally increases the capacity for genuine compassion.
+
+        You begin to feel others' pain not as something unfortunate happening to them
+        but as something resonating in you as well.
+
+        Analogy: 🎵 Pity is hearing a sad song from the next room. Compassion is hearing it and feeling the melody move through your body. Both involve the music. Only one actually enters you.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "The Precepts: Practice, Not Rules",
+    content = """
+        In Zen, ethical commitments are expressed through the precepts,
+        which include not killing, not stealing, not lying,
+        not misusing sexuality, and not clouding the mind with intoxicants.
+
+        These are not commandments imposed from outside.
+        They are natural expressions of a mind becoming clearer.
+
+        And they are not primarily rules to follow perfectly or feel guilty about breaking.
+        They are a practice of inquiry.
+
+        When you take on the precept of not lying, you begin to notice all the subtle ways
+        you distort truth: the impression you manage, the story you tell about yourself.
+
+        The precept becomes a mirror.
+
+        Analogy: 🪞 A precept is not a policeman watching you. It is a mirror you agree to keep facing. What it shows you is not always flattering. But it is always useful.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "The Four Noble Truths",
+    content = """
+        The Buddha's core teaching was the Four Noble Truths.
+
+        First: suffering exists. The Pali word dukkha encompasses suffering, dissatisfaction,
+        and the subtle sense that even pleasant experiences are somehow not enough.
+
+        Second: suffering has a cause, which is craving and clinging.
+        We crave pleasant experiences and resist painful ones in a world that never cooperates.
+
+        Third: suffering can end. When you stop fighting reality and stop grabbing at it,
+        something opens. This is what Zen calls liberation.
+
+        Fourth: there is a path. The Eightfold Path of right understanding, intention, speech,
+        action, livelihood, effort, mindfulness, and concentration.
+
+        Analogy: 🩺 A doctor who says you are sick is not being pessimistic. They are being honest so that healing can begin. The Four Noble Truths are the diagnosis and the cure.
+    """.trimIndent()
+)
+```
+
+---
+
+```
+title = "Emptiness, Being-Time, and the Gateless Gate"
+subtitle = "Zen's most profound philosophical teachings on the nature of reality."
+```
+
+```
+MindCard(
+    title = "Emptiness Is Not Nothingness",
+    content = """
+        The Sanskrit word sunyata is often translated as emptiness.
+
+        This sounds alarming. It seems like Zen is saying nothing exists,
+        or that life is meaningless. It is saying neither.
+
+        Emptiness in Buddhism means: empty of fixed, independent, self-sufficient existence.
+
+        Everything that exists depends on other things for its existence.
+        A flower is what it is because of seeds, soil, water, sun, season,
+        and the presence of an observer.
+
+        Analogy: 🌀 The hole in a donut is real. You can put your finger through it. But it has no independent existence. It exists only in relationship to the dough around it. Everything is like the hole: real but relationally defined.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "Emptiness Is the Ground of Possibility",
+    content = """
+        Here is why emptiness is good news rather than bad news.
+
+        If things had fixed, permanent essences, they could not change.
+        A person with a fixed, permanent bad character could never become kinder.
+        A world with fixed, permanent suffering could never transform.
+
+        But because everything is empty of fixed essence,
+        everything can change. Everything is open.
+
+        Emptiness is not a void. It is the space that makes transformation possible.
+
+        Your capacity to wake up, to grow, to love more fully, to suffer less,
+        these are possible precisely because you have no fixed essence.
+
+        Analogy: 🏺 An empty jar is more useful than a full one. Emptiness does not mean worthless. It means available. Sunyata is the availability of all things to change and become.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "Dogen: Practice and Enlightenment Are One",
+    content = """
+        Eihei Dogen lived in 13th-century Japan and is considered by many
+        to be the most profound Zen philosopher who ever lived.
+
+        His core teaching was simple to state and almost impossible to exhaust:
+        practice and enlightenment are not separate.
+
+        The act of sitting in zazen is itself the expression of enlightenment.
+        Not a path toward it. Not a preparation for it. The thing itself.
+
+        He also wrote: to study the self is to forget the self.
+        To forget the self is to be actualized by myriad things.
+
+        This is the whole arc of Zen in one sentence.
+
+        Analogy: 📖 Most books point you toward a destination. Dogen's teaching says: the reading is the destination. The sitting is the arrival.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "Uji: Being-Time",
+    content = """
+        Dogen wrote an essay called Uji, which means being-time.
+
+        His teaching was that existence and time are not separate.
+        Every being is time. Every moment of time is a complete expression of existence.
+
+        Right now, this moment, is not a stepping stone to a better moment.
+        It is not less real than some future moment of enlightenment.
+        This moment is complete. This moment is the whole of time being itself.
+
+        The past and future exist only as dimensions of this present moment.
+        There is only ever now. And now is not thin or fleeting.
+        It is the full depth of reality being itself.
+
+        Analogy: ⏱ We treat the present like a thin sliver between a long past and an anticipated future. Dogen says the present is not a sliver. It is the entire ocean. Past and future are ripples in it.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "Not One, Not Two",
+    content = """
+        Zen describes reality as neither simply one thing nor simply two things.
+
+        Not one means: distinctions are real. The table is not you.
+        Things are genuinely different from each other.
+        Nonduality does not erase the world's variety.
+
+        Not two means: at a deeper level, all apparently separate things
+        arise from and return to the same ground.
+        There is no wall between self and world that is ultimately fixed and absolute.
+
+        Both truths are simultaneously real. This is called the Middle Way.
+
+        Zen does not ask you to believe this. It asks you to discover it directly.
+
+        Analogy: 🌊 Waves are not the ocean. Each wave has its own shape, height, direction. But waves are also not separate from the ocean. Not one, not two.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "The Gateless Gate",
+    content = """
+        One of the most famous Zen texts is called the Mumonkan, or Gateless Gate.
+
+        The title is itself a koan. A gate without a gate.
+
+        You spend your whole practice trying to get through a gate.
+        And when you arrive, you discover the gate was never there.
+        There was never anything blocking you from what you were seeking.
+
+        The barrier was always the seeking itself.
+
+        What you sought was here all along.
+        Not hidden. Not locked away. Simply overlooked.
+
+        The Gateless Gate is Zen's final humor, and its deepest kindness.
+
+        Analogy: 🏠 A person spends years looking for their home. They travel everywhere, searching desperately. Eventually, exhausted, they sit down. They realize they have been sitting in their home the entire time.
+    """.trimIndent()
+)
+```
+
+```
+MindCard(
+    title = "Where Do You Go From Here?",
+    content = """
+        You have traveled from the very beginning of Zen to its deepest teachings.
+
+        But here is what every authentic Zen teacher would say at this point:
+        now put down what you have learned.
+
+        Not because it has no value.
+        But because understanding about Zen is not the same as Zen.
+
+        Go sit. Five minutes, or fifty. Go sit.
+
+        Wash a dish with complete attention.
+        Take one breath and actually feel it.
+        Look at the person in front of you as if you are seeing a human being for the first time.
+
+        All of these words, all of these cards, all of this pointing,
+        have been aimed at this single, simple, available moment.
+
+        This one. Right now.
+
+        Analogy: 🌕 The moon does not care how much you have read about it. It shines equally on the scholar and the child. Go outside and look up.
+    """.trimIndent()
+)
+```
+
+---
+
+**Final Structure:**
+
+| Module | Lessons | Cards |
+|--------|---------|-------|
+| 1 – Foundations of Zen | 3 | 7 + 6 + 6 = 19 |
+| 2 – The Practice | 2 | 8 + 8 = 16 |
+| 3 – Koans and Community | 2 | 7 + 5 = 12 |
+| 4 – Living Zen | 2 | 6 + 5 = 11 |
+| 5 – Deep Dharma | 2 | 5 + 7 = 12 |
+| **Total** | **11 lessons** | **~70 cards** |

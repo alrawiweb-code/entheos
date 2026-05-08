@@ -1,0 +1,833 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); }
+
+.course-header {
+  padding: 2rem 0 1.5rem;
+  border-bottom: 0.5px solid var(--color-border-tertiary);
+  margin-bottom: 1.5rem;
+}
+.tradition-tag {
+  display: inline-block;
+  background: #EEEDFE;
+  color: #3C3489;
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: var(--border-radius-md);
+  margin-bottom: 10px;
+}
+.course-title {
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  margin-bottom: 6px;
+}
+.course-sub {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+.progress-bar-wrap {
+  margin-top: 14px;
+  height: 4px;
+  background: var(--color-background-secondary);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: #534AB7;
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+.progress-text {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  margin-top: 6px;
+}
+
+.view-course { display: block; }
+.view-module { display: none; }
+.view-card { display: none; }
+
+.modules-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.module-item {
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-lg);
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.module-item:hover {
+  border-color: var(--color-border-secondary);
+  background: var(--color-background-secondary);
+}
+.module-item.completed { border-color: #9FE1CB; }
+.module-num {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 50%;
+  background: #EEEDFE;
+  color: #534AB7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 500;
+}
+.module-item.completed .module-num {
+  background: #E1F5EE;
+  color: #0F6E56;
+}
+.module-info { flex: 1; }
+.module-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  margin-bottom: 3px;
+}
+.module-meta {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+.module-arrow {
+  color: var(--color-text-secondary);
+  font-size: 16px;
+  margin-top: 7px;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  padding: 6px 0;
+  margin-bottom: 1.25rem;
+  background: none;
+  border: none;
+  font-family: var(--font-sans);
+}
+.back-btn:hover { color: var(--color-text-primary); }
+
+.module-header {
+  margin-bottom: 1.5rem;
+}
+.module-label {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  margin-bottom: 4px;
+}
+.module-page-title {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  margin-bottom: 6px;
+}
+.module-desc {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card-item {
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.card-item:hover { border-color: var(--color-border-secondary); }
+.card-item.locked { opacity: 0.5; cursor: default; }
+.card-item.completed { border-color: #9FE1CB; }
+
+.card-front {
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.card-front-text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.card-num {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  border-radius: 50%;
+  background: var(--color-background-secondary);
+  color: var(--color-text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+}
+.card-item.completed .card-num {
+  background: #E1F5EE;
+  color: #0F6E56;
+}
+.card-phrase {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+.card-chevron {
+  font-size: 16px;
+  color: var(--color-text-secondary);
+  transition: transform 0.2s;
+}
+.card-item.open .card-chevron { transform: rotate(180deg); }
+
+.card-expanded {
+  display: none;
+  padding: 0 1.25rem 1.25rem;
+  border-top: 0.5px solid var(--color-border-tertiary);
+  margin-top: -1px;
+}
+.card-item.open .card-expanded { display: block; }
+.card-expanded-inner {
+  padding-top: 1rem;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+.card-expanded-inner strong {
+  color: var(--color-text-primary);
+  font-weight: 500;
+}
+.card-expanded-inner .analogy {
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: #EEEDFE;
+  border-radius: var(--border-radius-md);
+  color: #3C3489;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.module-complete-btn {
+  margin-top: 1.5rem;
+  padding: 10px 20px;
+  background: #534AB7;
+  color: white;
+  border: none;
+  border-radius: var(--border-radius-md);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: opacity 0.15s;
+}
+.module-complete-btn:hover { opacity: 0.9; }
+
+.section-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 1.5rem 0 0.75rem;
+}
+.section-label:first-of-type { margin-top: 0; }
+</style>
+
+<h2 class="sr-only">Advaita Vedanta: Complete Course — interactive mind card learning system with 10 modules</h2>
+
+<div class="course-header">
+  <span class="tradition-tag">Advaita Vedanta</span>
+  <div class="course-title">The Complete Path — Zero to 100</div>
+  <div class="course-sub">10 modules · 70 mind cards · From "What is this?" to the deepest non-dual insights</div>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="global-progress" style="width:0%"></div>
+  </div>
+  <div class="progress-text" id="progress-text">0 of 10 modules complete</div>
+</div>
+
+<div class="view-course" id="view-course">
+  <div class="section-label">Foundation</div>
+  <div class="modules-grid" id="modules-grid"></div>
+</div>
+
+<div class="view-module" id="view-module">
+  <button class="back-btn" onclick="showCourse()"><i class="ti ti-arrow-left" aria-hidden="true"></i> All modules</button>
+  <div class="module-header">
+    <div class="module-label" id="mod-label"></div>
+    <div class="module-page-title" id="mod-title"></div>
+    <div class="module-desc" id="mod-desc"></div>
+  </div>
+  <div class="cards-list" id="cards-list"></div>
+  <button class="module-complete-btn" id="complete-btn" onclick="completeModule()">Mark module complete ✓</button>
+</div>
+
+<script>
+const MODULES = [
+  {
+    id: 0,
+    title: "What Is This All About?",
+    cards: 6,
+    desc: "Before we talk philosophy, let's ask the most basic question: what does Advaita Vedanta even mean, and why does it matter to your life right now?",
+    section: "Foundation",
+    cardData: [
+      {
+        phrase: "The feeling that something is missing",
+        expanded: `You've probably had moments of deep satisfaction — a perfect sunset, being with someone you love, a moment of silence — where everything felt <strong>complete</strong>. Then it passed. And the familiar feeling of wanting more, being restless, seeking — returned.\n\nAdvaita Vedanta begins here. Not with God. Not with scripture. With this ordinary, honest observation: <em>something feels incomplete</em>.\n\nIt asks: what if that incompleteness isn't a problem to be fixed — but a clue pointing to something you've missed?`,
+        analogy: `🪞 Like looking for your glasses while they're on your face — the search itself assumes you've lost something.`
+      },
+      {
+        phrase: "Advaita means 'not two'",
+        expanded: `The word <strong>Advaita</strong> (Sanskrit: अद्वैत) is made of two parts:\n\n<strong>A</strong> = not · <strong>Dvaita</strong> = two\n\nSo it literally means: <em>not two</em>.\n\nIt's a teaching about the deepest nature of reality. It says that the separation you feel — between yourself and others, between "me" and "the world" — is not the final truth. At the deepest level, everything that exists is one single, undivided reality.\n\nNot two things. Not even two. Just... one.`,
+        analogy: `🌊 Think of waves on the ocean. Each wave looks separate — different size, different shape, different name. But every wave is just the ocean itself, temporarily moving that way.`
+      },
+      {
+        phrase: "Vedanta: the end of knowledge",
+        expanded: `<strong>Vedanta</strong> comes from two Sanskrit words:\n\n<strong>Veda</strong> = ancient sacred knowledge · <strong>Anta</strong> = end\n\nLiterally: <em>the conclusion of all knowledge</em>.\n\nThe Vedas are ancient Indian texts — thousands of years old. The Upanishads are their philosophical heart. Vedanta draws from these to ask the deepest question a human being can ask:\n\n<em>What is the nature of existence itself? What am I, really?</em>\n\nIt's not religion in the conventional sense. It's an investigation — like philosophy and science meeting at their outer edge.`,
+        analogy: `📚 The Vedas are like a vast library. Vedanta is the final chapter — where all the research points to one conclusion.`
+      },
+      {
+        phrase: "The great teacher: Adi Shankaracharya",
+        expanded: `Around 800 CE, a young philosopher named <strong>Adi Shankaracharya</strong> walked across India barefoot. He was barely 30 years old when he died — yet he left behind a body of work that completely transformed Indian philosophy.\n\nHe took the scattered teachings of the Upanishads and crystallized them into one clear, systematic vision: <em>all is one, and that one is pure consciousness</em>.\n\nHis philosophy is sometimes called <strong>Kevala Advaita</strong> — pure non-dualism. He debated the greatest scholars of his time and founded four monasteries that still exist today.\n\nHis key texts include commentaries on the Upanishads, the Bhagavad Gita, and his own work called <em>Vivekachudamani</em> (The Crest Jewel of Discrimination).`,
+        analogy: `🌟 Think of him as someone who took scattered puzzle pieces and showed — clearly — that they'd always been one picture.`
+      },
+      {
+        phrase: "This is not a belief system",
+        expanded: `Here's something important to understand from the start: <strong>Advaita Vedanta does not ask you to believe anything.</strong>\n\nIt asks you to <em>investigate</em>.\n\nIt says: look at your actual direct experience. Don't take our word for it. Question everything — including your most basic assumption about who you are.\n\nThis makes it different from many religions. There is no God you must believe in. No ritual you must perform. No sin you must repent.\n\nThere is only one question: <em>What is the nature of the "I" that experiences all of this?</em>`,
+        analogy: `🔬 It's more like science than religion. The laboratory is your own consciousness. The experiment is self-inquiry.`
+      },
+      {
+        phrase: "What you'll discover in this course",
+        expanded: `This course will take you through the complete map of Advaita Vedanta — from first principles to the deepest teachings.\n\nYou'll understand:\n\n<strong>Brahman</strong> — the one infinite reality\n<strong>Atman</strong> — the true Self\n<strong>Maya</strong> — why we experience separation\n<strong>The Three Bodies</strong> — what you think you are\n<strong>The Five Sheaths</strong> — layers of experience\n<strong>Turiya</strong> — the fourth state of consciousness\n<strong>Moksha</strong> — liberation, and what it actually means\n\nEach module builds on the last. By the end, you won't just know the philosophy — you'll have the tools to investigate your own experience directly.`,
+        analogy: `🗺️ Think of this as a map. The map isn't the territory — but a good map helps you stop getting lost.`
+      }
+    ]
+  },
+  {
+    id: 1,
+    title: "Brahman — The One Reality",
+    cards: 8,
+    desc: "What is the ultimate nature of everything that exists? Advaita's answer is radical, simple, and impossible to fully contain in words.",
+    section: "Foundation",
+    cardData: [
+      {
+        phrase: "Before the universe, what was there?",
+        expanded: `Try this thought experiment. The universe is about 13.8 billion years old. Before the Big Bang — before space, time, energy, matter — what existed?\n\nScience says it can't answer. Physics breaks down at that boundary.\n\nAdvaita Vedanta offers an answer: <strong>Brahman</strong>.\n\nNot a God sitting somewhere. Not a person. Not even a "thing." Brahman is the word for whatever exists before, during, and after all phenomena — the ground of being itself. <em>That in which all things appear, and from which nothing is separate.</em>`,
+        analogy: `🌌 Think of a movie screen. Every image — hero, villain, forest, ocean — appears on the screen. The screen is always there. The images come and go. Brahman is the screen.`
+      },
+      {
+        phrase: "Brahman is not a person or a God",
+        expanded: `This is a common misunderstanding. Brahman is not a deity with a personality. It doesn't love you, punish you, or answer prayers — not in the way we usually mean.\n\nBrahman is <strong>Nirguna</strong> — which means "without qualities." It has no shape, no gender, no preferences, no story.\n\nBut here's the surprising twist: everything that has qualities — every tree, every thought, every star — is <em>made of</em> Brahman. Like how waves are made of ocean, even though the ocean has no specific shape.\n\nWhen Advaita speaks of "God," it points here: not a being among beings, but the being-ness itself.`,
+        analogy: `💡 Electricity has no shape or color — but every light, fan, and screen runs on it. Brahman is like electricity. The things you see are the appliances.`
+      },
+      {
+        phrase: "Sat-Chit-Ananda: the three words",
+        expanded: `The closest Sanskrit tries to get to describing Brahman is this triple-word:\n\n<strong>Sat</strong> = existence (that which simply IS)\n<strong>Chit</strong> = consciousness (pure awareness)\n<strong>Ananda</strong> = bliss (not excitement, but completeness)\n\nThese aren't three separate things. They're one reality described from three angles.\n\nBrahman doesn't just exist — it <em>is</em> existence itself. It doesn't just think — it <em>is</em> awareness itself. And its nature isn't suffering or seeking — it is complete in itself, which the word "bliss" points toward.\n\nEverything you experience is some expression of these three.`,
+        analogy: `☀️ Sunlight has warmth, brightness, and energy — not as three separate things, but as one light experienced differently. Sat-Chit-Ananda is like that.`
+      },
+      {
+        phrase: "Brahman is infinite — not just very big",
+        expanded: `We tend to think "infinite" means "extremely large." But that's not what Advaita means.\n\n<strong>Infinite (Ananta)</strong> in this tradition means: without a second. Not that Brahman is a very large thing — but that there is <em>nothing outside of it</em>.\n\nIf there were two things — Brahman and the universe — then Brahman would be limited by where it ends and the universe begins. That would make it finite.\n\nSo Advaita says: the universe isn't something outside Brahman. The universe <em>is</em> Brahman appearing as multiplicity. Not two things. One thing with infinite expressions.`,
+        analogy: `🔢 Imagine space. You can't find the edge of space — because space contains everything. If you traveled "outside" of space, you'd still be in space. Brahman is like this, but even more fundamental.`
+      },
+      {
+        phrase: "Brahman cannot be an object",
+        expanded: `Here's a mind-bending point. When you look at a chair, you are the <em>subject</em>, and the chair is the <em>object</em>.\n\nNotice: you can never make yourself into an object of your own perception. You can observe your thoughts, but what is doing the observing? You can watch your emotions — but what watches?\n\nThat which is always the witness, never the witnessed — that is Brahman. It is the pure subject that can never be turned into an object.\n\nThis is why Brahman can't be put in a box or pointed to. The very act of pointing requires a pointer — and the pointer IS Brahman.`,
+        analogy: `👁️ Your eye can see everything — except itself. You can't see your own seeing. Brahman is like that — the consciousness that sees, but cannot itself be seen as an object.`
+      },
+      {
+        phrase: "The Mahavakyas: four great sentences",
+        expanded: `The Upanishads contain four famous sentences called <strong>Mahavakyas</strong> — "great sayings." Each one points to the same truth from a different angle:\n\n<strong>"Prajnanam Brahma"</strong> — Consciousness is Brahman (Aitareya Upanishad)\n<strong>"Aham Brahmasmi"</strong> — I am Brahman (Brihadaranyaka Upanishad)\n<strong>"Tat Tvam Asi"</strong> — That thou art (Chandogya Upanishad)\n<strong>"Ayam Atma Brahma"</strong> — The Self is Brahman (Mandukya Upanishad)\n\nThese aren't just philosophical statements. In the tradition, a teacher whispers one of these into a student's ear as a pointer to be directly investigated — not believed, but seen.`,
+        analogy: `🗝️ Think of each Mahavakya as a different key to the same door. Any one of them, deeply understood, opens everything.`
+      },
+      {
+        phrase: "Why can't we just see Brahman?",
+        expanded: `If Brahman is everywhere — the ground of all reality — why don't we experience it?\n\nAdvaita's answer: you <em>do</em>. You've never experienced anything else. You just don't recognize it.\n\nIt's like someone asking, "Where is the air?" while breathing it. The problem isn't that Brahman is hidden. The problem is a case of mistaken identity — we've taken ourselves to be a separate person, a small self, and that assumption covers over what was never really absent.\n\nThe teaching is not about gaining something new. It's about <strong>recognizing what was always already the case</strong>.`,
+        analogy: `🧩 A gold ring asks, "Where is the gold?" It IS gold. It's not hiding gold — it IS the thing it's looking for. We are Brahman asking where Brahman is.`
+      },
+      {
+        phrase: "Brahman and Atman are the same",
+        expanded: `This is the central insight of Advaita: <strong>the individual self (Atman) and the universal reality (Brahman) are not two different things.</strong>\n\nThis is the meaning of the Mahavakya: <em>Tat Tvam Asi</em> — "That thou art."\n\nThe same pure consciousness that is the ground of all existence is the same awareness that you call "I" in your deepest experience — not the mind, not the body, but the silent witnessing presence behind everything.\n\nWe'll go deeper into this in the modules on Atman. For now: the journey of Advaita is the journey of discovering that what you were looking for... is what you are.`,
+        analogy: `🌊 A wave looking for the ocean doesn't need to travel anywhere. It just needs to realize what it already is — not a separate thing that was born and will die, but the ocean itself, temporarily waving.`
+      }
+    ]
+  },
+  {
+    id: 2,
+    title: "Maya — The Great Illusion",
+    cards: 7,
+    desc: "If everything is one, why does the world appear as so many separate things? This is where Advaita introduces its most misunderstood concept.",
+    section: "Foundation",
+    cardData: [
+      {
+        phrase: "Why does this tree look separate from me?",
+        expanded: `Stand in front of a tree. You see it. You're here. It's there. It looks very separate.\n\nIf everything is one, why does the world look like so many separate things?\n\nThis is not a small question. It's one of the deepest puzzles in philosophy. Advaita has a careful answer — not "the tree doesn't exist," but something subtler:\n\n<strong>The appearance of separation is real as experience, but not ultimately real as absolute truth.</strong>\n\nThe teaching that explains this is called <strong>Maya</strong>.`,
+        analogy: `🌈 A rainbow appears real — you can see it clearly, take a photograph. But there's no actual arch of color hanging in the sky. The appearance is real. The separate object is not.`
+      },
+      {
+        phrase: "Maya doesn't mean 'fake'",
+        expanded: `This is the biggest misunderstanding about Maya. People hear "the world is illusion" and think Advaita says nothing is real, nothing matters, your coffee doesn't exist.\n\nThat's NOT what it means.\n\n<strong>Maya</strong> comes from the Sanskrit root "ma" — meaning "to measure" or "to create." It refers to the <em>power of creative appearance</em> — the way Brahman (one undivided reality) appears as the multiplicity of the world.\n\nThe world isn't fake. Your experiences are real experiences. The illusion is in the <em>interpretation</em> — the belief that these separate appearances are the final, absolute truth of what things are.`,
+        analogy: `💎 A diamond has many facets. If you stare at one facet and believe only that face is real, and the others are separate objects — that's Maya. The facets are all real; the error is thinking they're separate diamonds.`
+      },
+      {
+        phrase: "The snake and the rope",
+        expanded: `Advaita's most famous analogy: imagine walking at dusk and seeing what looks like a snake on the path. Your heart races. You freeze.\n\nThen someone holds up a torch — and you see it's just a rope.\n\nIn the darkness (ignorance), the rope appears as a snake. The snake-fear is completely real — your heart actually pounded. But the snake never existed. Once the rope is seen clearly, the snake vanishes entirely.\n\n<strong>The world of separation is like the snake.</strong> It appears real in the "darkness" of mistaken perception. Once Brahman is seen clearly, the appearance of separation is understood — not destroyed, but re-contextualized.`,
+        analogy: `🕯️ The moment you see the rope, you don't have to argue yourself out of seeing the snake. It just vanishes naturally. Liberation works the same way.`
+      },
+      {
+        phrase: "Maya has two powers",
+        expanded: `Shankaracharya explained that Maya operates through two powers:\n\n<strong>1. Avarana Shakti</strong> — the power of concealment\nIt veils the true nature of Brahman, like clouds covering the sun. This is why we don't recognize our true nature.\n\n<strong>2. Vikshepa Shakti</strong> — the power of projection\nOn top of what's been concealed, it projects something in its place. Like the darkness that covers the rope and then projects a snake onto it.\n\nFirst it hides the truth. Then it replaces it with a false appearance. Both happen together — and together they create the experience of a world of separate objects.`,
+        analogy: `🎭 A stage magician first makes the original thing disappear (concealment), then makes something else appear (projection). Maya is the cosmic magician.`
+      },
+      {
+        phrase: "Maya is not caused by you",
+        expanded: `One common worry: "If I'm experiencing Maya, does that mean I made a mistake? Am I doing something wrong?"\n\nAdvaita says: <strong>no.</strong>\n\nMaya is not your personal error. It's described as <em>anadi</em> — beginningless. It has no starting point. You didn't create it by some choice. It's simply the nature of how Brahman appears from within the perspective of the individual.\n\nThis is important because it removes the guilt and urgency. You're not broken. You're not being punished. The situation is simply: a kind of misperception that can be corrected — not through effort or self-improvement, but through understanding.`,
+        analogy: `😴 When you dream at night, you don't choose to believe the dream is real. It just appears that way while you're in it. Waking up isn't a punishment — it's just what happens when the light of understanding arrives.`
+      },
+      {
+        phrase: "The three levels of reality",
+        expanded: `Advaita offers a useful framework with <strong>three levels of reality (Satta Traya)</strong>:\n\n<strong>1. Pratibhasika</strong> — Apparent reality\nLike the snake in the rope, or a dream. Real only in the moment of misperception. Completely vanishes when corrected.\n\n<strong>2. Vyavaharika</strong> — Conventional reality\nThe everyday world — you, me, trees, time, cause and effect. This is real for all practical purposes. We don't dismiss it. We navigate life here.\n\n<strong>3. Paramarthika</strong> — Absolute reality\nBrahman — the one undivided awareness that never changes, never appears or disappears, and is the ground of everything.\n\nThe teaching is: level 2 (the world) is real relative to level 1 (dreams), but not absolutely real the way level 3 is.`,
+        analogy: `📺 A TV show is more real than the actors in the show's dream sequences — but both are less real than the electricity powering the TV. Three levels of "real."'`
+      },
+      {
+        phrase: "Maya and compassion — why this matters",
+        expanded: `Understanding Maya doesn't make you cold or indifferent to the world. It does the opposite.\n\nWhen you believe deeply that you are a separate self, you naturally fear others, compete with them, feel threatened. Your heart closes.\n\nWhen you begin to recognize that the "others" are the same consciousness as you — temporarily appearing different — something shifts. The wall between "me" and "you" becomes transparent.\n\nThis is why Advaita is not an escape from life. It's an <em>embrace</em> of life — freed from the distortion of fear and separation. Compassion and love become your natural response, not a moral obligation.`,
+        analogy: `🖐️ Your five fingers look separate. But try to harm one — the whole hand responds as one. When you know yourself as Brahman, you respond to others the way a hand responds to its fingers.`
+      }
+    ]
+  },
+  {
+    id: 3,
+    title: "Atman — Your True Self",
+    cards: 7,
+    desc: "You have a body, a mind, thoughts, feelings. But who — or what — is aware of all these? This module gets to the heart of who you actually are.",
+    section: "The Self",
+    cardData: [
+      {
+        phrase: "What do you mean when you say 'I'?",
+        expanded: `Say the word "I" out loud. Now ask: what exactly did you refer to?\n\nMost people would say: my body, my mind, my personality. But look carefully:\n\n<strong>You are aware of your body.</strong> You watch it age, feel it ache. So are you the body, or the one aware of the body?\n\n<strong>You are aware of your thoughts.</strong> You can watch thoughts come and go. So are you the thoughts, or the one watching them?\n\n<strong>You are aware of your emotions.</strong> Joy, sadness, fear — you notice them. So are you the emotion, or the witness of the emotion?\n\nAdvaita says: the real "I" is the <em>awareness</em> in which all these appear. That awareness is called <strong>Atman</strong>.`,
+        analogy: `🎬 A movie projector throws images on a screen. The characters in the movie — the hero, the setting, the story — all appear in the light. You are the light, not the characters.`
+      },
+      {
+        phrase: "Atman is not a soul in a body",
+        expanded: `In many traditions, the soul is thought of as a small, personal thing inside the body — like a tiny person within the person, hoping to survive after death.\n\nAdvaita has a very different idea of <strong>Atman</strong>.\n\nAtman is not inside the body. <em>The body is inside Atman.</em>\n\nAtman is pure consciousness — infinite, unchanging, without edges. The body, mind, and all experience arise within it, like reflections in a mirror. The mirror is not inside the reflection.\n\nThis shifts everything. If Atman is infinite consciousness, then it was never born, cannot be harmed, and will never die — because it is not a thing inside space and time; it is what space and time appear within.`,
+        analogy: `🪞 Your reflection exists inside the mirror, not the other way around. Atman is the mirror — the world and the body are the reflections.`
+      },
+      {
+        phrase: "Atman is always present",
+        expanded: `Here is a beautiful way to check this for yourself. Right now, in this moment, are you aware?\n\nOf course. You're reading this. Awareness is present.\n\nNow think back to this morning. When you woke up, were you aware? Yes.\n\nLast week? Yes. Childhood? Yes.\n\nNotice: while everything else changed — mood, thoughts, body, circumstances — <strong>the fact of being aware never changed.</strong> Awareness was always there, before the content of awareness changed.\n\nThat unchanging awareness — not the thoughts in it, not the moods in it, but the pure fact of being aware — is Atman. And you've never not had it, because it IS you.`,
+        analogy: `☀️ The sun rises and sets. Clouds come and go. But space never appears or disappears — it's always just there, holding everything. Atman is like that space.`
+      },
+      {
+        phrase: "Neti, Neti — not this, not this",
+        expanded: `Shankaracharya taught a practice called <strong>Neti Neti</strong> — Sanskrit for "not this, not this." It's a method of self-inquiry.\n\nYou systematically negate everything you are not:\n\n<em>Am I the body? No — I am aware of the body, so I am not it.</em>\n<em>Am I my thoughts? No — I observe thoughts, so I am not them.</em>\n<em>Am I my emotions? No — I witness them.</em>\n<em>Am I my personality? No — that changes. What watches it?</em>\n\nWhat remains after all negations? The pure, undeniable fact of <em>awareness itself</em>. Can't be denied. Can't be negated. Because even the denial is witnessed by it.\n\nThat remainder — call it I AM — is Atman.`,
+        analogy: `🧅 Peeling an onion, you remove layer after layer. But you're not removing the onion — you're discovering what the onion actually is. Neti Neti peels away misidentifications to reveal what was always there.`
+      },
+      {
+        phrase: "The three states: waking, dreaming, deep sleep",
+        expanded: `Advaita examines your three daily states of experience as a way to find what is constant:\n\n<strong>Waking state (Jagrat)</strong> — You experience the physical world, other people, your body.\n\n<strong>Dream state (Svapna)</strong> — The waking world disappears. You create an entire world from within your own mind — people, places, events — all vivid and real in the moment.\n\n<strong>Deep sleep state (Sushupti)</strong> — Both the waking world and the dream world disappear. You don't know your name, where you are, or what's happening. Yet when you wake up, you say "I slept well" — meaning <em>something</em> was present even then.\n\nWhat is the thread that runs through all three? That constant presence is Atman.`,
+        analogy: `🌊 Water takes the shape of every container — round, square, flat. But the water itself never changes. The three states are containers. Atman is the water.`
+      },
+      {
+        phrase: "Atman has no qualities",
+        expanded: `If you try to describe Atman, you run into a problem. Every description adds a quality — but Atman has no qualities. This isn't a flaw in the teaching — it's the deepest part of it.\n\nAtman is described as <strong>Nirguna</strong> — without qualities. Not good or bad. Not large or small. Not past or future.\n\nBut then what <em>is</em> it? The closest pointer: <em>pure being-awareness-bliss (Sat-Chit-Ananda)</em>.\n\nNot qualities OF Atman. These ARE Atman:\n- It simply <strong>is</strong> (Sat)\n- It simply <strong>knows</strong> (Chit)\n- It is complete — not seeking anything (Ananda)\n\nAny further description is the mind trying to contain what the mind appears within.`,
+        analogy: `🫧 Try to grab a soap bubble. The moment you touch it, it's gone. Atman can't be grasped as an object — the "grasper" is Atman itself.`
+      },
+      {
+        phrase: "Atman = Brahman: the great identity",
+        expanded: `Here we arrive at the central equation of Advaita Vedanta:\n\n<strong>Atman = Brahman</strong>\n\nThe innermost Self (Atman) is identical to the infinite reality underlying all of existence (Brahman).\n\nThis is what the Mahavakya "Aham Brahmasmi" means: <em>I am Brahman.</em>\n\nIt seems impossible to understand with the mind, because the mind works by separating things. But this statement isn't for the mind to believe — it's a pointer to a direct recognition.\n\nYou are not a small, separate creature living in a large, external universe. You are the awareness in which the entire universe appears. The universe is happening IN you, not to you.`,
+        analogy: `🌊 A wave asking "am I connected to the ocean?" is asking the wrong question. It's not connected — it IS the ocean. You are not connected to Brahman. You ARE Brahman.`
+      }
+    ]
+  },
+  {
+    id: 4,
+    title: "The Three Bodies & Five Sheaths",
+    cards: 7,
+    desc: "You think you're just a body. Advaita maps what you actually are — five overlapping layers of experience — and shows how they all cover the one real Self.",
+    section: "The Self",
+    cardData: [
+      {
+        phrase: "You are not just the body you see in the mirror",
+        expanded: `Look at your hand. That's your physical body. But you also have an <em>inner life</em> — thoughts, feelings, energy, deep rest.\n\nAdvaita says what we call "I" actually involves <strong>three bodies</strong>:\n\n<strong>1. Sthula Sharira</strong> — the gross/physical body (flesh, bones, organs)\n<strong>2. Sukshma Sharira</strong> — the subtle body (mind, emotions, breath, intelligence)\n<strong>3. Karana Sharira</strong> — the causal body (the seed-state, deep sleep, the base from which the other two emerge)\n\nMost people identify only with the first body. Advaita maps all three — and then points beyond all three to the Atman that witnesses them.`,
+        analogy: `🧅 Like layers of an onion. You can peel the outer layer and find more layers inside. But what you're looking for — the Self — is what's doing the peeling, not another layer.`
+      },
+      {
+        phrase: "The Five Sheaths (Pancha Kosha)",
+        expanded: `Nested within the three bodies, the Taittiriya Upanishad describes <strong>five koshas</strong> (sheaths or coverings):\n\n<strong>1. Annamaya Kosha</strong> — "food body" (physical body, literally nourished by food)\n<strong>2. Pranamaya Kosha</strong> — "energy body" (the life-force, breath, vitality)\n<strong>3. Manomaya Kosha</strong> — "mind body" (thoughts, emotions, perceptions)\n<strong>4. Vijnanamaya Kosha</strong> — "intellect body" (discrimination, reasoning, will)\n<strong>5. Anandamaya Kosha</strong> — "bliss body" (deep sleep, the subtle feeling of rest and happiness)\n\nEach sheath is subtler than the one before. Together they cover the Atman like layers of a glove covering a hand.`,
+        analogy: `🧤 A glove has an outer layer, then inner fabric layers, then a lining. The hand is inside all of them. You're the hand, not any of the layers.`
+      },
+      {
+        phrase: "The physical body: you are not this",
+        expanded: `The <strong>Annamaya Kosha</strong> is literally "made of food." Every cell in your body came from food you ate, and will return to earth.\n\nThis body is born, grows, ages, and dies. It gets sick. It gets tired. It changes constantly — every cell is different from seven years ago.\n\nAdvaita says: you <em>have</em> a body. But the one who is aware of the body — the presence that witnesses hunger, pain, pleasure — is not itself the body.\n\nYou've always known this intuitively. When you say "my body is tired," you are the one saying "my" — the body belongs to you, but you are not it.`,
+        analogy: `🚗 You drive a car. When it needs fuel, you say "my car is low on gas" — not "I am running out of gas." Your body is your vehicle.`
+      },
+      {
+        phrase: "The energy body: prana",
+        expanded: `The <strong>Pranamaya Kosha</strong> is the life-force that animates the physical body — called <strong>Prana</strong>.\n\nPrana is more than just breath. It's the animating energy in all living things — what makes a living body different from a corpse. The corpse has all the same parts; prana has simply withdrawn.\n\nYou might recognize prana as chi (Chinese tradition) or ki (Japanese). The same concept appears in many traditions.\n\nPrana flows through subtle channels in the body (called nadis). When it flows freely, you feel alive and energetic. When it's blocked or disturbed, illness and mental unrest follow.\n\nYet even prana is something you witness. You notice when you're energetic or drained. The one who notices is Atman.`,
+        analogy: `🔋 Your phone has both hardware (body) and a battery (prana). Even when fully charged, the phone still needs something to run the software. Prana is the battery.`
+      },
+      {
+        phrase: "The mind body and the intellect body",
+        expanded: `The <strong>Manomaya Kosha</strong> is the thinking, feeling, reacting mind — emotions, instincts, sensory perceptions. This is what most people call "my mind."\n\nThe <strong>Vijnanamaya Kosha</strong> is the higher intellect — the capacity to reason, discriminate, decide, and understand. This is the faculty that can actually pursue self-inquiry.\n\nImportantly, these are two different functions:\n- The manomaya doubts, reacts, fears\n- The vijnanamaya can step back and investigate with clarity\n\nAdvaita says the vijnanamaya kosha is your most important tool in this inquiry — the intellect sharpened by study and reflection (called <em>viveka</em> — discrimination) is what can recognize the truth.`,
+        analogy: `🌊 The manomaya is like the surface of the ocean — waves, storms, reflections. The vijnanamaya is like the deeper, stiller water below. Both are water, but the depth is clearer.`
+      },
+      {
+        phrase: "The bliss body: deep sleep",
+        expanded: `The <strong>Anandamaya Kosha</strong> is the subtlest sheath — identified with the deep sleep state.\n\nIn deep sleep, the physical world disappears. The mind becomes silent. And what remains is a kind of restful bliss — not exciting, but deeply peaceful. You wake up from dreamless sleep saying "I slept wonderfully" — even though there was no experience of anything.\n\nThis bliss body is very close to Atman. In fact, many traditions mistake it for the Self.\n\nBut Advaita says: even this is a kosha — a covering. Because when you wake up, <em>something</em> knew that there was bliss in sleep. Something witnessed even the bliss. That witness — the Atman — is not the bliss itself.`,
+        analogy: `🌫️ Fog is very transparent and hard to see through. But it's still not the sky. The anandamaya kosha is like the finest, most transparent fog — still not the Self.`
+      },
+      {
+        phrase: "You are the witness of all five",
+        expanded: `Look at the direction this teaching points:\n\nBody — you are aware of it → not you\nBreath/energy — you are aware of it → not you\nMind — you watch it → not you\nIntellect — you can witness even its conclusions → not you\nBliss in deep sleep — something knew it was there → not you\n\nThis is the systematic application of <strong>Neti Neti</strong> through the five layers.\n\nWhat is left? The pure, objectless awareness that was witnessing all of these. That has no layer. No covering. It cannot be described because it is the describer.\n\nThis is Atman. The real Self. Not a 6th sheath — but the transparent, infinite presence in which all five appear and disappear.`,
+        analogy: `🎭 A theater has sets, costumes, actors, lighting, script. The audience watches all of it. Atman is the audience — always present, never becoming part of the show.`
+      }
+    ]
+  },
+  {
+    id: 5,
+    title: "Jiva, Jagat, and Ishvara",
+    cards: 6,
+    desc: "Advaita deals with three apparent realities: the individual (you), the world, and God. How do they relate? And what do they become in the light of non-duality?",
+    section: "The World",
+    cardData: [
+      {
+        phrase: "Three apparent things, one underlying reality",
+        expanded: `At the conventional level of experience, Advaita acknowledges three things seem to exist:\n\n<strong>Jiva</strong> — the individual being (you, as a person with a personality and history)\n<strong>Jagat</strong> — the world (the universe, physical reality, nature, cause and effect)\n<strong>Ishvara</strong> — God (the intelligent, creative principle behind the universe)\n\nAll three appear real in ordinary experience. And for practical purposes (vyavaharika — conventional reality), all three are respected and engaged with.\n\nBut at the absolute level (paramarthika), Advaita makes a radical claim: <em>none of the three is ultimately real in the way Brahman is real.</em>`,
+        analogy: `🌊 On the ocean's surface you see waves (jiva), currents (jagat), and weather (ishvara). All three are real at that level. But all three are water — the one substance.`
+      },
+      {
+        phrase: "Jiva: the individual wrapped in ego",
+        expanded: `<strong>Jiva</strong> refers to the individual being — what you normally think of as "me." The jiva has:\n\n- A name and history\n- A body and personality\n- Memories, desires, fears\n- The sense of "I am this person"\n\nAdvaita says the jiva is Atman (pure consciousness) wrapped in the subtle body and identified with it. Like a king who has amnesia and thinks he's a beggar — the "beggar" experience is real, but the king was always there underneath.\n\nThe ego (called <strong>Ahamkara</strong> — "I-maker") is the mechanism that creates and maintains this individual identity. It's not evil — but it's based on a misidentification.`,
+        analogy: `👑 An actor playing a beggar onstage may be completely convincing — even moved by the character's suffering. But offstage, he's still the actor. Jiva is the character; Atman is the actor.`
+      },
+      {
+        phrase: "Jagat: the world is not what it seems",
+        expanded: `<strong>Jagat</strong> means "that which comes and goes" — the ever-changing world.\n\nAdvaita doesn't say the world is fake. It says the world is <em>real as appearance</em> but not real as independent substance. The world appears in Brahman, not alongside it.\n\nAn important concept here is <strong>Vivartavada</strong> — the theory of apparent transformation. A rope appears as a snake. The snake has no substance of its own — it's the rope appearing differently. Similarly, the world has no substance apart from Brahman appearing as it.\n\nThis is different from <strong>Parinamavada</strong> — the theory of real transformation (like milk actually becoming curd). Advaita denies this: Brahman doesn't actually change into the world. The world is an appearance.`,
+        analogy: `💧 Water appears as ice, steam, or river — all are "real" water. But none are something different from water. The world is Brahman appearing in form.`
+      },
+      {
+        phrase: "Ishvara: God with qualities",
+        expanded: `<strong>Ishvara</strong> is Brahman viewed through the lens of Maya — the personal God, the creative intelligence, the sustainer of the universe.\n\nIshvara is the universe's "controller" — not separate from it, but the consciousness aspect of the cosmos. In Hindu tradition, Ishvara is what's pointed to by names like Shiva, Vishnu, or Brahma.\n\nHere's the important distinction in Advaita:\n\n<strong>Brahman</strong> = pure, quality-less, infinite consciousness (Nirguna Brahman)\n<strong>Ishvara</strong> = Brahman + Maya = God with qualities, personality, creative power (Saguna Brahman)\n\nIshvara is real and genuinely worshippable at the conventional level. But at the absolute level, even Ishvara dissolves back into Brahman.`,
+        analogy: `☀️ The sun is just the sun. But as perceived through earth's atmosphere, it appears different at sunrise, noon, and sunset — red, white, orange. Ishvara is Brahman as perceived through the "atmosphere" of Maya.`
+      },
+      {
+        phrase: "What happens to the three at liberation?",
+        expanded: `A student once asked Shankaracharya: "Before liberation, there is the individual, the world, and God. After liberation, what happens?"\n\nHis answer: "The question itself dissolves."\n\nAt liberation (Moksha), the jiva doesn't merge into Brahman — because it was never separate. The world doesn't disappear — but it's recognized as the appearance of Brahman. God doesn't vanish — but Ishvara and Brahman are recognized as one.\n\nIt's not that the three things become one. It's that the apparent distinction between them is recognized as never having been a real distinction.\n\nThe wave doesn't become the ocean. It was always the ocean. It just didn't know it.`,
+        analogy: `🌙 In a dream, there is the dreamer, other people, and a whole world. When you wake up, where did those three things go? They didn't go anywhere — they were always just you, dreaming.`
+      },
+      {
+        phrase: "Karma, rebirth, and the jiva's journey",
+        expanded: `Advaita accepts the traditional framework of karma and rebirth — but reframes them.\n\n<strong>Karma</strong> (action and its fruits) operates at the level of the jiva — the individual moving through lifetimes, accumulating and exhausting tendencies.\n\nBut notice: <strong>Atman has no karma.</strong> Karma belongs to the subtle body — the ego-personality that carries forward through lives. Pure consciousness is never touched by action or result.\n\nThe purpose of understanding rebirth in Advaita is not to accumulate merit across lifetimes, but to understand the urgency of self-inquiry in this one. Every human birth is rare — an opportunity for the clarity that ends the cycle.\n\nMoksha, in this view, is not going somewhere after death. It is recognizing what you always were — right now, alive.`,
+        analogy: `😴 Characters in a dream have their own drama, karma, history. But the moment the dreamer wakes up, all of it is recognized as... a dream. Waking up ends the story.`
+      }
+    ]
+  },
+  {
+    id: 6,
+    title: "The Four Qualifications",
+    cards: 6,
+    desc: "Not everyone who hears the teaching becomes free. Advaita says certain inner preparations are required — not as obstacles, but as ripening.",
+    section: "The Practice",
+    cardData: [
+      {
+        phrase: "Why don't all people just wake up?",
+        expanded: `If the truth is so simple — "you are Brahman" — why don't all people simply hear it and become free?\n\nAdvaita's answer is honest: the teaching can only land in a prepared mind. Just as a seed needs the right soil, the teaching of non-duality needs specific inner conditions to take root.\n\nThese conditions are called <strong>Sadhana Chatushtaya</strong> — the four-fold qualifications for the spiritual path. They are not prerequisites imposed as gates. They're descriptions of the inner readiness that allows the teaching to be fully understood — not just intellectually, but as a lived recognition.`,
+        analogy: `🌱 You can drop a seed on stone — nothing grows. The same seed in prepared soil flourishes. The teaching is the same seed. These four qualifications are preparing the soil.`
+      },
+      {
+        phrase: "Viveka: the power of discrimination",
+        expanded: `<strong>Viveka</strong> means the ability to distinguish between the real and the unreal — between what is permanent and what is temporary.\n\nEverything that changes — body, thoughts, emotions, the world — is temporary. What doesn't change — pure awareness — is permanent.\n\nViveka is the intellectual clarity to see this distinction clearly, and not be confused about it. It's the capacity to say: "This thought is not me. This emotion is not me. Let me look for what is constant."\n\nWithout viveka, the teaching sounds like interesting philosophy but doesn't penetrate. With viveka, it becomes a laser pointer pointing directly at what you're looking for.`,
+        analogy: `🔦 In a dimly lit room, you might trip over things. Viveka is switching on a clear light — suddenly you see what was always there.`
+      },
+      {
+        phrase: "Vairagya: dispassion, not renunciation",
+        expanded: `<strong>Vairagya</strong> is often mistranslated as "detachment" — but it doesn't mean becoming cold or withdrawing from life.\n\nIt means: <em>the reduction of compulsive craving for things that cannot give lasting satisfaction.</em>\n\nWhen you keep chasing pleasures and find they always leave you wanting more — and you begin to genuinely understand this pattern — something relaxes. You don't have to force yourself not to desire. You simply see more clearly that the object of desire will not deliver what you're actually looking for.\n\nThat natural cooling of compulsion is vairagya. It creates inner spaciousness — less frantic seeking, more quiet presence.`,
+        analogy: `🍬 A child who has never had candy craves it desperately. A person who has eaten enough sweets and understands the sugar crash naturally wants less. Vairagya is that mature perspective applied to all worldly desires.`
+      },
+      {
+        phrase: "The Six Virtues (Shatsampat)",
+        expanded: `The third qualification is a cluster of six inner qualities called <strong>Shatsampat</strong>:\n\n<strong>1. Shama</strong> — stillness of mind, the ability to focus without agitation\n<strong>2. Dama</strong> — restraint of the senses, not chasing every external stimulus\n<strong>3. Uparama</strong> — self-withdrawal, doing your duties without craving their fruits\n<strong>4. Titiksha</strong> — tolerance of discomfort — heat/cold, praise/blame — without being destabilized\n<strong>5. Shraddha</strong> — faith and trust in the teacher and the teaching\n<strong>6. Samadhana</strong> — single-pointed focus, the ability to collect and concentrate the mind\n\nThese aren't moral rules. They're practical capacities that allow the mind to become quiet enough to see clearly.`,
+        analogy: `🔬 A microscope must be stable to see clearly. The six virtues steady the mind so the investigation of the Self can happen without constant wobbling.`
+      },
+      {
+        phrase: "Mumukshutva: the burning desire for liberation",
+        expanded: `The fourth and most important qualification is <strong>Mumukshutva</strong> — the intense desire for liberation.\n\nNot mild curiosity. Not casual interest. A genuine longing for freedom — the recognition that all the things you've tried — pleasure, success, relationship, achievement — have not given you what you're ultimately looking for.\n\nThis longing is not a negative thing. It's like the longing of a homesick person — it points you in the right direction. And crucially, it provides the fuel for actual inquiry.\n\nWithout this fire, the inquiry becomes intellectual exercise. With it, every teaching becomes alive — because you genuinely need to understand, not just be entertained.`,
+        analogy: `🔥 A cold fire won't cook food. The teachings need the heat of genuine longing to transform you — not just inform you.`
+      },
+      {
+        phrase: "These ripen over time — don't wait for perfection",
+        expanded: `An important clarification: you don't need to fully possess all four qualifications before beginning. These qualities deepen as you engage with the teaching.\n\nIn fact, the study itself develops viveka. Honest self-reflection develops vairagya. Regular meditation develops the six virtues. And the growing recognition that nothing else satisfies deepens mumukshutva.\n\nThe point is not to measure yourself against a checklist. The point is to understand what is required — so that you can notice what's ripening and cultivate it consciously.\n\nAs Shankaracharya's teacher Govindapada would say: begin where you are, with what you have, and let the teaching do its work.`,
+        analogy: `🌅 You don't wait for the sun to be completely up before you step outside. You begin walking in the early light, and the dawn continues to brighten as you walk.`
+      }
+    ]
+  },
+  {
+    id: 7,
+    title: "The Practice: Shravanam, Mananam, Nididhyasanam",
+    cards: 6,
+    desc: "Advaita gives you a three-stage method for moving from intellectual understanding to direct, lived recognition of the Self.",
+    section: "The Practice",
+    cardData: [
+      {
+        phrase: "Understanding is not enough — but it's the beginning",
+        expanded: `Most spiritual seekers collect ideas. They read many books, attend many retreats, discuss many concepts — and remain essentially unchanged.\n\nAdvaita's response: you need a <strong>method</strong>, not just more knowledge.\n\nThe method has three stages, traditionally described by the teacher to the student:\n\n<strong>Shravanam</strong> — Listening/receiving the teaching\n<strong>Mananam</strong> — Reflecting and removing doubts\n<strong>Nididhyasanam</strong> — Deep, sustained contemplation until the teaching becomes your direct experience\n\nEach stage is necessary. Together, they form the complete path from concept to liberation.`,
+        analogy: `🍳 You read a recipe (shravanam). You check your questions and clarify the steps (mananam). Then you actually cook and eat the food (nididhyasanam). Knowing the recipe is not the same as tasting the meal.`
+      },
+      {
+        phrase: "Shravanam: receiving the teaching",
+        expanded: `<strong>Shravanam</strong> literally means "hearing." In the traditional context, it referred to sitting with a qualified teacher (guru) and receiving the teachings of the Upanishads and Vedanta.\n\nThe key word is <em>qualified</em>. The teaching of Advaita is subtle and easily misunderstood. A qualified teacher has:\n\n- Direct experience of the Self\n- Ability to transmit it in a way that lands\n- Capacity to meet the student where they are\n\nShravanam is not passive. It requires total receptivity — like a cup that's been emptied. If the student comes already full of assumptions, the teaching can't enter.\n\nIn the modern context: careful, quiet reading and listening — not skimming, but genuinely receiving.`,
+        analogy: `📡 A radio antenna picks up signals when it's oriented correctly and tuned to the right frequency. Shravanam is tuning your reception.`
+      },
+      {
+        phrase: "Mananam: thinking it through",
+        expanded: `<strong>Mananam</strong> means systematic reflection — going over what you've heard, questioning it, testing it against your own experience, removing doubts.\n\nThe doubts at this stage are typically:\n\n- "How can I be infinite if I clearly feel limited?"\n- "If Atman is beyond the mind, how can the mind ever recognize it?"\n- "If everything is Brahman, why does suffering feel so real?"\n\nThese aren't obstacles — they're the process. Mananam works through each doubt until the intellectual understanding becomes clear and unshakeable.\n\nThe goal of mananam is not to convince yourself emotionally. It's to remove every logical objection until the teaching stands without contradiction.`,
+        analogy: `🧩 You look at a puzzle and some pieces don't seem to fit. Mananam is the patient work of examining each piece until they all click — and suddenly the picture makes sense.`
+      },
+      {
+        phrase: "Nididhyasanam: the deep plunge",
+        expanded: `<strong>Nididhyasanam</strong> is the most advanced and least translatable stage. It's often rendered as "deep meditation" or "sustained contemplation."\n\nAt this point, you understand the teaching intellectually. Doubts have been removed. But there's still a gap between understanding and living it. The old habits of mind — identifying with the ego, chasing thoughts, reacting from fear — still arise automatically.\n\nNididhyasanam is the sustained, gentle return to what you know to be true. Not forcing. Not efforting. But consistently orienting awareness to the awareness itself — until the effortful return becomes the effortless natural state.\n\nIt's less like pushing and more like slowly letting go of a rope you've been gripping.`,
+        analogy: `🌅 You can intellectually know the sun rises in the east. Nididhyasanam is standing outside every morning, watching it rise, until your entire body knows it — not as a fact, but as direct, familiar experience.`
+      },
+      {
+        phrase: "The role of meditation in Advaita",
+        expanded: `Meditation (dhyana) in Advaita is different from many other traditions.\n\nIn some traditions, meditation is the path to enlightenment — through accumulation of states, powers, or merits.\n\nIn Advaita, meditation is not the means to gain something new. It is part of nididhyasanam — a way to repeatedly recognize what is already the case.\n\nThe meditation practice recommended is often simply: <em>abide as the witness.</em> Notice that you are the awareness in which thoughts arise. Don't try to stop thoughts. Don't follow thoughts. Just recognize: I am the one watching the thoughts — not the thoughts themselves.\n\nDone consistently, this recognition deepens from a concept to a lived reality.`,
+        analogy: `🪴 You don't grow a plant by forcing it upward. You water it, give it light, and remove obstacles. Advaita meditation is removing the obstacles that hide the light of awareness.`
+      },
+      {
+        phrase: "The guru's role — why a teacher matters",
+        expanded: `Traditional Advaita places enormous emphasis on the <strong>guru</strong> — the qualified teacher.\n\nWhy? Because the ego cannot see through itself using the ego's own tools. A book can give you information. A teacher can point — in a way that directly challenges your assumptions in the moment, catching you off-guard.\n\nThe guru doesn't give you the Self — you already are the Self. But the guru, having recognized this themselves, can say: "Look here. Not there — here." And in that looking, something clicks.\n\nThe guru-student relationship in Advaita is not about blind devotion. It's about a skilled surgeon working with a patient — using precisely calibrated words and silence to remove the specific layers of confusion unique to each student.`,
+        analogy: `🪞 You can't see your own face without a mirror. The guru is the mirror — not the face, just the clear surface that lets you see what was always there.`
+      }
+    ]
+  },
+  {
+    id: 8,
+    title: "States of Consciousness & Turiya",
+    cards: 6,
+    desc: "Beyond waking, dreaming, and deep sleep lies a fourth state — not really a state at all. This is where the Mandukya Upanishad takes you.",
+    section: "Deep Teachings",
+    cardData: [
+      {
+        phrase: "You shift through three states every day",
+        expanded: `Every single day, you move through three states:\n\n<strong>Waking (Jagrat)</strong> — You're here, reading this. The body is active. The external world is present.\n\n<strong>Dreaming (Svapna)</strong> — The external world disappears. A new, internally generated world appears — vivid, convincing.\n\n<strong>Deep Sleep (Sushupti)</strong> — Both disappear. Even the mind goes quiet. And yet... you wake up refreshed, with some sense of having rested.\n\nAdvaita asks: what is the constant in all three? Something must have been present through all three — or you wouldn't be able to say "I woke, I dreamed, I slept well." That constant is Atman.`,
+        analogy: `🌙 The moon appears in three forms — crescent, full, invisible. But the same moon remains. The three states are like the moon's appearances; Atman is the moon itself.`
+      },
+      {
+        phrase: "The Mandukya Upanishad's four states",
+        expanded: `The <strong>Mandukya Upanishad</strong> is among the shortest — only 12 verses — yet Shankaracharya's teacher Gaudapada said: "This Upanishad alone is sufficient for liberation."\n\nIt maps consciousness through four states using the syllable <strong>AUM</strong>:\n\n<strong>A</strong> — Waking state (Vaishvanara)\n<strong>U</strong> — Dream state (Taijasa)\n<strong>M</strong> — Deep Sleep state (Prajna)\n<strong>Silence after AUM</strong> — Turiya (the fourth)\n\nThe first three are states. Turiya is not a state — it's the ground in which all three appear. It's pure awareness itself — not something you enter or exit, but what you always already are.`,
+        analogy: `🎵 A song has notes, rhythms, and silences. The music lives in the interplay of all these. But underlying it all is the air that carries sound — without which there is no music at all. Turiya is that underlying medium.`
+      },
+      {
+        phrase: "Turiya: the fourth that was always here",
+        expanded: `<strong>Turiya</strong> literally means "the fourth." But calling it a state is misleading — because it's not something you experience sometimes and not others.\n\nTuriya is the <em>background awareness</em> that is present in all three states. In waking, it witnesses the world. In dreaming, it witnesses the dream. In deep sleep, it is present as the silence in which even the mind dissolves.\n\nYou've never been without it. It has never turned off. Every thought, every sensation, every moment of your entire life has appeared in Turiya — the pure, undivided, witnessing presence that you ARE.\n\nThe teaching of Turiya is not asking you to achieve something. It's asking you to recognize something that was never absent.`,
+        analogy: `📺 A TV is on: images flicker, sounds change, stories come and go. The screen remains steady behind it all. Turiya is the screen — it doesn't appear or disappear when the show starts or ends.`
+      },
+      {
+        phrase: "AUM: the sound of reality",
+        expanded: `The syllable <strong>AUM</strong> is not just a meditation chant. In Advaita, it is a precise pointer to the nature of consciousness.\n\n<strong>A</strong> (like the "a" in "ah") — the waking state, gross experience, the world\n<strong>U</strong> (like "oo" in "moon") — the subtle, the dream, the mind\n<strong>M</strong> (the humming closing) — deep sleep, formless rest\n<strong>The silence after</strong> — Turiya, pure awareness, before and after all sound\n\nWhen you chant AUM slowly and mindfully, you're not just making a sound — you're tracing the full spectrum of consciousness, from its most expressed forms back to its source.`,
+        analogy: `🌊 AUM is like a wave: it rises (A), crests (U), falls (M), and returns to the stillness of the ocean. The ocean was always there.`
+      },
+      {
+        phrase: "Turiyatita: beyond even the fourth",
+        expanded: `Some Advaita texts go even further. Once Turiya is recognized as the constant background, a question arises: does Turiya feel like a separate witness watching the three states?\n\nIf so, there's still a subtle subject-object duality.\n\n<strong>Turiyatita</strong> — "beyond the fourth" — is the recognition that even the distinction between witness and witnessed dissolves. There is no longer a sense of "I am the Turiya watching the states."\n\nThere is just <em>pure being</em> — not watching anything, not separate from anything. The wave of subject-object dissolved into the ocean.\n\nThis is not a description of a separate higher state. It's what the complete recognition of Brahman looks like — no experiencer, no experience, just awareness being what it always is.`,
+        analogy: `💧 A droplet falls into the ocean and asks: "Where is the ocean?" It doesn't find the ocean. It realizes it has become the ocean. Turiyatita is that dissolution.`
+      },
+      {
+        phrase: "Samadhi: states vs. permanent recognition",
+        expanded: `Many seekers pursue <strong>samadhi</strong> — states of deep meditative absorption where the mind becomes still and experiences a taste of non-separation.\n\nAdvaita respects samadhi. But it also makes an important distinction:\n\n<strong>Savikalpa samadhi</strong> — absorption with some subtle thought/object still present\n<strong>Nirvikalpa samadhi</strong> — complete cessation of all thought, a deep state of stillness\n\nBut even nirvikalpa samadhi ends. You come back out.\n\nAdvaita says liberation (Moksha) is not a samadhi state you enter and exit. It is the permanent recognition that you were never other than what you are. It doesn't require a special experience — it requires understanding so complete that the illusion of the separate self cannot reconstruct itself.`,
+        analogy: `😴 Falling asleep is an experience that ends. Waking up is not an experience — it's a permanent shift in understanding. Moksha is like waking up, not like having a beautiful dream.`
+      }
+    ]
+  },
+  {
+    id: 9,
+    title: "Moksha — Liberation, and What It Means",
+    cards: 7,
+    desc: "The final module. What is liberation? When does it happen? What does a liberated person look like? And what remains of 'you' after self-knowledge?",
+    section: "Deep Teachings",
+    cardData: [
+      {
+        phrase: "Liberation from what?",
+        expanded: `Before we can understand what Moksha is, we need to be clear about what we're being liberated <em>from</em>.\n\nAdvaita identifies the fundamental problem as <strong>Avidya</strong> — ignorance. Not ordinary ignorance (not knowing facts), but a deep, structural misidentification: the false belief that you are a limited, separate, vulnerable individual.\n\nFrom this misidentification arise:\n- <strong>Kama</strong> — craving (chasing things that will complete you)\n- <strong>Dvesa</strong> — aversion (fearing things that will diminish you)\n- <strong>Karma</strong> — action driven by craving/aversion\n- <strong>Samsara</strong> — the endless cycle of seeking and suffering\n\nMoksha is not a place you go or a reward you receive. It is the dissolving of this fundamental misidentification.`,
+        analogy: `😤 A person furious at an enemy in their dream — when they wake up, they're not "freed from anger." The anger never existed in reality. Moksha is like that waking up.`
+      },
+      {
+        phrase: "Jivanmukta: liberated while alive",
+        expanded: `One of Advaita's most radical and beautiful teachings: liberation is possible right now, while alive, in this body.\n\nThe liberated person is called a <strong>Jivanmukta</strong> — "one who is free while living."\n\nThey eat, sleep, walk, talk, and engage with the world — but they are no longer identified with the drama of the separate self. The body continues to function. Conversations happen. Emotions may arise — but no one claims them as "mine."\n\nShankaracharya wrote about this: the liberated sage responds to the world like a reflection in water — the reflection is there, but the water is not troubled by what appears in it.`,
+        analogy: `🎭 An actor who knows they are an actor can still play the villain convincingly — cry real tears, feel real emotions in the performance — while knowing clearly: this is a role. A Jivanmukta lives this way.`
+      },
+      {
+        phrase: "Self-knowledge is the direct means",
+        expanded: `In many spiritual traditions, liberation is the distant goal of a long journey — perhaps many lifetimes. You must accumulate merit, perform rituals, do practices.\n\nAdvaita Vedanta is unusual: it says <strong>self-knowledge (Jnana) is itself the means and the end</strong>.\n\nWhen ignorance (avidya) is removed by knowledge (jnana), the suffering that ignorance caused immediately ceases — the way removing a thorn ends the pain. You don't need to wait. You don't need to go anywhere.\n\nBut this knowledge must be <em>direct</em>, not intellectual. It's not learning a new fact. It's the recognition — like remembering your own name — of what you actually are. That recognition is itself liberation.`,
+        analogy: `🌑 A room has been dark for a thousand years. You light one candle. The darkness doesn't slowly retreat — it instantly vanishes. Jnana is that candle.`
+      },
+      {
+        phrase: "What about Bhakti and Karma yoga?",
+        expanded: `Advaita doesn't dismiss devotion (Bhakti) or selfless action (Karma Yoga). But it clarifies their role.\n\n<strong>Karma Yoga</strong> (acting without attachment to results) purifies the mind — reducing ego-driven action and creating the inner stillness needed for inquiry.\n\n<strong>Bhakti Yoga</strong> (devotional love for God) dissolves the ego's self-importance — the surrendering of "I" into something greater opens the possibility of recognizing that what was surrendered to was never separate.\n\nBut these are preparatory (sadhana) paths. The final act must be Jnana — direct knowing. You can't love your way into knowing you're Brahman without eventually understanding what Brahman is.`,
+        analogy: `🛶 Karma and Bhakti are the oars and the sail — they get you close to the far shore. Jnana is the shore itself.`
+      },
+      {
+        phrase: "The body of the Jivanmukta continues — why?",
+        expanded: `A student asked: "If someone is liberated, why do they still have a body? Why don't they just disappear?"\n\nAdvaita's answer uses the concept of <strong>Prarabdha Karma</strong> — karma that has already been "launched," like an arrow in flight.\n\nThink of a potter's wheel. When the potter stops turning it, the momentum keeps the wheel spinning for a while before it stops. Similarly, the body continues for a natural lifespan because the momentum of past karma is still completing.\n\nBut no new karma is being accumulated — because the one who would accumulate karma (the ego-self) no longer claims ownership. Actions happen. Life happens. But there is no one home to build a new story on top of it.`,
+        analogy: `🏹 An arrow released cannot be called back. But once it lands, no new arrows are shot. Prarabdha karma is the arrow in flight; liberation is the archer setting down the bow.`
+      },
+      {
+        phrase: "What does a liberated person look like?",
+        expanded: `The <strong>Bhagavad Gita</strong> describes the characteristics of a person of steady wisdom (Sthitaprajna) — which corresponds to the Jivanmukta:\n\n- <strong>Equanimity</strong> in pleasure and pain, not elated or depressed\n- <strong>Free from attachment</strong> — desires have quieted, not through suppression but through fulfillment at the deepest level\n- <strong>Free from fear and anger</strong> — these arise from the sense of being a vulnerable separate self\n- <strong>Unaffected by the world</strong> — like a lotus in water, untouched by what surrounds it\n- <strong>Natural clarity</strong> — seeing things as they are, without the distortion of craving and aversion\n\nThis is not a cold or remote person. Often the opposite: genuinely warm, naturally compassionate, without agenda.`,
+        analogy: `🌊 A deep ocean is not disturbed by the waves on its surface. A Jivanmukta's surface may ripple with life — but the depths are permanently still.`
+      },
+      {
+        phrase: "The return: everything changes, nothing changed",
+        expanded: `Here's the beautiful paradox at the heart of Advaita's teaching:\n\nAfter recognition, you don't become something you weren't before. The world doesn't disappear. Others are still there. Life goes on.\n\nBut something has fundamentally shifted: the one who was afraid, seeking, grasping — that fictional character is recognized as fiction. Not destroyed, not transcended — simply no longer taken as the truth of what you are.\n\nThe trees are still green. The coffee still warm. The people still people. But they are now recognized as the one Brahman, appearing as all of this — and you are that same Brahman, appearing as the one reading these words.\n\n<em>Tat Tvam Asi.</em> That thou art.\n\nThe journey ends where it began — here, now, this — finally seen as what it always was.`,
+        analogy: `🏠 You walked out of your house looking for home. After a long journey, you return to find — the house was always your home. You didn't need to go anywhere. But the journey was necessary to understand that.`
+      }
+    ]
+  }
+];
+
+const completedModules = new Set();
+let currentModuleId = null;
+let openCardIndex = null;
+
+function updateProgress() {
+  const pct = (completedModules.size / MODULES.length) * 100;
+  document.getElementById('global-progress').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = `${completedModules.size} of ${MODULES.length} modules complete`;
+}
+
+function getSectionGroups() {
+  const groups = {};
+  MODULES.forEach(m => {
+    if (!groups[m.section]) groups[m.section] = [];
+    groups[m.section].push(m);
+  });
+  return groups;
+}
+
+function renderCourse() {
+  const grid = document.getElementById('modules-grid');
+  const groups = getSectionGroups();
+  grid.innerHTML = '';
+  let first = true;
+
+  Object.entries(groups).forEach(([section, mods]) => {
+    const label = document.createElement('div');
+    label.className = 'section-label';
+    label.style.marginTop = first ? '0' : '1.5rem';
+    label.textContent = section;
+    grid.parentNode.insertBefore(label, grid);
+    first = false;
+
+    mods.forEach(m => {
+      const el = document.createElement('div');
+      el.className = 'module-item' + (completedModules.has(m.id) ? ' completed' : '');
+      el.innerHTML = `
+        <div class="module-num">${completedModules.has(m.id) ? '<i class="ti ti-check" style="font-size:14px" aria-hidden="true"></i>' : (m.id + 1)}</div>
+        <div class="module-info">
+          <div class="module-title">${m.title}</div>
+          <div class="module-meta">${m.cards} mind cards</div>
+        </div>
+        <i class="ti ti-chevron-right module-arrow" aria-hidden="true"></i>
+      `;
+      el.onclick = () => openModule(m.id);
+      grid.appendChild(el);
+    });
+  });
+}
+
+function openModule(id) {
+  currentModuleId = id;
+  openCardIndex = null;
+  const m = MODULES[id];
+  document.getElementById('mod-label').textContent = `Module ${id + 1} of ${MODULES.length}`;
+  document.getElementById('mod-title').textContent = m.title;
+  document.getElementById('mod-desc').textContent = m.desc;
+
+  const list = document.getElementById('cards-list');
+  list.innerHTML = '';
+  m.cardData.forEach((card, i) => {
+    const el = document.createElement('div');
+    el.className = 'card-item';
+    el.id = `card-${i}`;
+    el.innerHTML = `
+      <div class="card-front">
+        <div class="card-front-text">
+          <div class="card-num">${i + 1}</div>
+          <div class="card-phrase">${card.phrase}</div>
+        </div>
+        <i class="ti ti-chevron-down card-chevron" aria-hidden="true"></i>
+      </div>
+      <div class="card-expanded">
+        <div class="card-expanded-inner" id="card-body-${i}"></div>
+      </div>
+    `;
+    el.querySelector('.card-front').onclick = () => toggleCard(i, card);
+    list.appendChild(el);
+  });
+
+  document.getElementById('view-course').style.display = 'none';
+  document.getElementById('view-module').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+
+function toggleCard(i, card) {
+  const el = document.getElementById(`card-${i}`);
+  const isOpen = el.classList.contains('open');
+
+  document.querySelectorAll('.card-item.open').forEach(c => c.classList.remove('open'));
+
+  if (!isOpen) {
+    el.classList.add('open');
+    const body = document.getElementById(`card-body-${i}`);
+    const lines = card.expanded.split('\n').filter(l => l.trim());
+    let html = '';
+    lines.forEach(line => {
+      if (line.trim()) html += `<p style="margin-bottom: 8px;">${line}</p>`;
+    });
+    if (card.analogy) {
+      html += `<div class="analogy">${card.analogy}</div>`;
+    }
+    body.innerHTML = html;
+    openCardIndex = i;
+  } else {
+    openCardIndex = null;
+  }
+}
+
+function completeModule() {
+  if (currentModuleId !== null) {
+    completedModules.add(currentModuleId);
+    updateProgress();
+    showCourse();
+  }
+}
+
+function showCourse() {
+  document.getElementById('view-course').style.display = 'block';
+  document.getElementById('view-module').style.display = 'none';
+  renderCourse();
+}
+
+renderCourse();
+updateProgress();
+</script>

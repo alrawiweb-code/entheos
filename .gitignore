@@ -1,0 +1,29 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+/app/build
+
+# Keystores
+*.jks
+*.keystore
+
+# Build Outputs
+*.apk
+*.aab
+
+# Temp files
+log.txt
+log2.txt
+jdk17.zip
+jdk17/
+
+# Project specific
+stitch_sacred_manuscript_meditations/
+scratch/
