@@ -662,37 +662,26 @@ class MeditationAudioManager @Inject constructor(
         }
     }
 
-    fun startTimerPreview(timerSound: TimerSound) {
+    fun startTimerPreview(timerSound: TimerSound, scope: CoroutineScope) {
+        stopPreview()
+        
         if (timerSound.isHapticOnly) {
             playHapticCue()
             return
         }
 
         val resId = timerSound.rawResId ?: return
-        try {
-            val soundId = soundPool.load(context, resId, 1)
-            soundPool.setOnLoadCompleteListener { pool, id, status ->
-                if (status == 0 && id == soundId) {
-                    pool.play(soundId, 0.8f, 0.8f, 1, 0, 1f)
-                    _isPreviewPlaying.value = true
-                    // Hacky way to reset it after a guess of 4 seconds
-                    CoroutineScope(Dispatchers.Main).launch {
-                        delay(4000)
-                        _isPreviewPlaying.value = false
-                    }
-                }
-            }
-        } catch (e: Exception) {}
+        startExoPlayerPreview(resId, scope, 0, false)
     }
 
     @OptIn(UnstableApi::class)
-    private fun startExoPlayerPreview(rawResId: Int, scope: CoroutineScope, startTimeMs: Long = 0) {
+    private fun startExoPlayerPreview(rawResId: Int, scope: CoroutineScope, startTimeMs: Long = 0, loop: Boolean = true) {
         try {
             val player = ExoPlayer.Builder(context).build().apply {
                 val uri = androidx.media3.datasource.RawResourceDataSource.buildRawResourceUri(rawResId)
                 setMediaItem(MediaItem.fromUri(uri))
                 if (startTimeMs > 0) seekTo(startTimeMs)
-                repeatMode = Player.REPEAT_MODE_ONE
+                repeatMode = if (loop) Player.REPEAT_MODE_ONE else Player.REPEAT_MODE_OFF
                 volume = 0.6f
                 prepare()
                 play()

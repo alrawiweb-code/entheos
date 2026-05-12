@@ -46,9 +46,9 @@ fun StudyCardContent(
             .background(
                 Brush.verticalGradient(
                     colors = listOf(
-                        Color(0xFFFEFDFC),
-                        Color(0xFFFAF8F5),
-                        Color(0xFFF5F2ED),
+                        WarmMarble,
+                        CardSurface,
+                        GoldSoft.copy(alpha = 0.2f),
                     )
                 )
             )
@@ -68,86 +68,89 @@ fun StudyCardContent(
                 onClick = onClick,
             ),
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(horizontal = 14.dp, vertical = 16.dp),
-            verticalArrangement = Arrangement.SpaceBetween,
-        ) {
-            // ── Top Section ──
-            Column {
-                // Era label
-                Text(
-                    text = card.era.uppercase(),
-                    style = Entheos.typography.labelUI.copy(
-                        fontSize = 8.sp,
-                        letterSpacing = 1.5.sp,
-                    ),
-                    color = MutedText,
-                )
+        // ── Main Content (only show if NOT coming soon) ──
+        if (!card.isComingSoon) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = 14.dp, vertical = 16.dp),
+                verticalArrangement = Arrangement.SpaceBetween,
+            ) {
+                // ── Top Section ──
+                Column {
+                    // Era label
+                    Text(
+                        text = card.era.uppercase(),
+                        style = Entheos.typography.labelUI.copy(
+                            fontSize = 8.sp,
+                            letterSpacing = 1.5.sp,
+                        ),
+                        color = MutedText,
+                    )
 
-                Spacer(Modifier.height(6.dp))
+                    Spacer(Modifier.height(6.dp))
 
-                // Tradition name
-                Text(
-                    text = card.name,
-                    style = Entheos.typography.displayLarge.copy(
-                        fontSize = 18.sp,
-                        lineHeight = 22.sp,
-                    ),
-                    color = AccentGold,
-                )
+                    // Tradition name
+                    Text(
+                        text = card.name,
+                        style = Entheos.typography.displayLarge.copy(
+                            fontSize = 18.sp,
+                            lineHeight = 22.sp,
+                        ),
+                        color = AccentGold,
+                    )
 
-                Spacer(Modifier.height(2.dp))
+                    Spacer(Modifier.height(2.dp))
 
-                // Subtitle
-                Text(
-                    text = card.subtitle,
-                    style = Entheos.typography.headlineMedium.copy(
-                        fontSize = 10.sp,
-                        fontWeight = FontWeight.Light,
-                        fontStyle = FontStyle.Italic,
-                    ),
-                    color = SecondaryText,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
+                    // Subtitle
+                    Text(
+                        text = card.subtitle,
+                        style = Entheos.typography.headlineMedium.copy(
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.Light,
+                            fontStyle = FontStyle.Italic,
+                        ),
+                        color = SecondaryText,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
 
-            }
+                }
 
-            // ── Bottom Section — Quote ──
-            Column {
-                GoldDivider()
+                // ── Bottom Section — Quote ──
+                Column {
+                    GoldDivider()
 
-                Spacer(Modifier.height(8.dp))
+                    Spacer(Modifier.height(8.dp))
 
-                Text(
-                    text = "\"${card.quote}\"",
-                    style = Entheos.typography.bodyReading.copy(
-                        fontSize = 10.sp,
-                        fontWeight = FontWeight.Light,
-                        fontStyle = FontStyle.Italic,
-                        lineHeight = 14.sp,
-                    ),
-                    color = PrimaryText,
-                    textAlign = TextAlign.Center,
-                    maxLines = 4,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                    Text(
+                        text = "\"${card.quote}\"",
+                        style = Entheos.typography.bodyReading.copy(
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.Light,
+                            fontStyle = FontStyle.Italic,
+                            lineHeight = 14.sp,
+                        ),
+                        color = PrimaryText,
+                        textAlign = TextAlign.Center,
+                        maxLines = 4,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
 
-                Spacer(Modifier.height(4.dp))
+                    Spacer(Modifier.height(4.dp))
 
-                Text(
-                    text = "— ${card.quoteAttribution}",
-                    style = Entheos.typography.labelUI.copy(
-                        fontSize = 8.sp,
-                        letterSpacing = 1.sp,
-                    ),
-                    color = MutedText,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                    Text(
+                        text = "— ${card.quoteAttribution}",
+                        style = Entheos.typography.labelUI.copy(
+                            fontSize = 8.sp,
+                            letterSpacing = 1.sp,
+                        ),
+                        color = MutedText,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
             }
         }
 
@@ -157,9 +160,7 @@ fun StudyCardContent(
                 modifier = Modifier
                     .fillMaxSize()
                     .clip(CardShape)
-                    .background(
-                        Color(0xFFFDFCFB).copy(alpha = 0.75f)
-                    ),
+                    .background(CardSurface),
                 contentAlignment = Alignment.Center,
             ) {
                 Column(

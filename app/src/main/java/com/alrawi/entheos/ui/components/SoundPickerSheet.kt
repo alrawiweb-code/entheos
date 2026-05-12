@@ -126,10 +126,12 @@ fun SoundPickerSheet(
                 ) {
                     if (ambientSounds != null) {
                         itemsIndexed(ambientSounds) { index, sound ->
-                            var isVisible by remember { mutableStateOf(false) }
+                            var isVisible by remember { mutableStateOf(index > 8) }
                             LaunchedEffect(Unit) {
-                                delay(index * PICKER_ITEM_STAGGER)
-                                isVisible = true
+                                if (!isVisible) {
+                                    delay(index * PICKER_ITEM_STAGGER)
+                                    isVisible = true
+                                }
                             }
                             
                             AnimatedVisibility(
@@ -153,10 +155,12 @@ fun SoundPickerSheet(
                         }
                     } else if (timerSounds != null) {
                         itemsIndexed(timerSounds) { index, sound ->
-                            var isVisible by remember { mutableStateOf(false) }
+                            var isVisible by remember { mutableStateOf(index > 8) }
                             LaunchedEffect(Unit) {
-                                delay(index * PICKER_ITEM_STAGGER)
-                                isVisible = true
+                                if (!isVisible) {
+                                    delay(index * PICKER_ITEM_STAGGER)
+                                    isVisible = true
+                                }
                             }
                             
                             AnimatedVisibility(

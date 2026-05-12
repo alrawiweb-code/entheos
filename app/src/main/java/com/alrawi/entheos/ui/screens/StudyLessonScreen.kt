@@ -10,6 +10,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -37,7 +38,7 @@ fun StudyLessonScreen(
     moduleId: String,
     lessonId: String,
     onBack: () -> Unit,
-    onComplete: () -> Unit,
+    onComplete: (String) -> Unit,
 ) {
     val lesson = remember(traditionId, moduleId, lessonId) {
         studyCourses
@@ -59,7 +60,7 @@ fun StudyLessonScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF1E1E1E)) // Dark background for immersion
+            .background(WarmMarble)
     ) {
         // ── Top Bar ──
         Row(
@@ -70,14 +71,20 @@ fun StudyLessonScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             IconButton(onClick = onBack) {
-                Icon(Icons.Default.Close, contentDescription = "Close", tint = Color.White)
+                Icon(Icons.Default.Close, contentDescription = "Close", tint = PrimaryText)
             }
             Text(
                 text = "${currentCardIndex.coerceAtMost(lesson.mindCards.size)} / ${lesson.mindCards.size}",
                 style = Entheos.typography.labelUI,
-                color = Color.White.copy(alpha = 0.5f)
+                color = MutedText
             )
-            Spacer(Modifier.width(48.dp)) // Balance the close button
+            if (currentCardIndex > 0 && !isComplete) {
+                IconButton(onClick = { currentCardIndex-- }) {
+                    Icon(Icons.Default.ArrowBack, contentDescription = "Previous Card", tint = PrimaryText)
+                }
+            } else {
+                Spacer(Modifier.width(48.dp)) // Balance the close button
+            }
         }
 
         Spacer(Modifier.height(16.dp))
@@ -90,7 +97,7 @@ fun StudyLessonScreen(
             contentAlignment = Alignment.Center
         ) {
             if (isComplete) {
-                LessonCompleteView(onComplete)
+                LessonCompleteView(onComplete = { onComplete(lessonId) })
             } else {
                 // Stacked cards
                 for (i in lesson.mindCards.indices.reversed()) {
@@ -164,15 +171,7 @@ private fun MindCardView(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        colors = listOf(
-                            Color(0xFFFEFDFC),
-                            Color(0xFFFAF8F5),
-                            Color(0xFFF5F2ED),
-                        )
-                    )
-                )
+                .background(CardSurface)
                 .border(
                     width = 1.dp,
                     color = AccentGold.copy(alpha = 0.35f),
@@ -304,7 +303,7 @@ private fun LessonCompleteView(onComplete: () -> Unit) {
                 fontSize = 14.sp,
                 lineHeight = 20.sp
             ),
-            color = Color.White.copy(alpha = 0.7f)
+            color = SecondaryText
         )
         Spacer(Modifier.height(48.dp))
         Box(
@@ -317,7 +316,7 @@ private fun LessonCompleteView(onComplete: () -> Unit) {
             Text(
                 text = "Continue Journey",
                 style = Entheos.typography.labelUI,
-                color = Color.White
+                color = Surface
             )
         }
     }

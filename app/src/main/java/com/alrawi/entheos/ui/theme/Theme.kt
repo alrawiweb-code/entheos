@@ -2,6 +2,7 @@ package com.alrawi.entheos.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -11,15 +12,16 @@ import androidx.compose.ui.graphics.Color
 
 @Immutable
 data class EntheosColors(
-    val background: Color = WarmMarble,
-    val surface: Color = Surface,
-    val secondarySurface: Color = SecondarySurface,
-    val primaryText: Color = PrimaryText,
-    val secondaryText: Color = SecondaryText,
-    val mutedText: Color = MutedText,
-    val accentGold: Color = AccentGold,
-    val goldSoft: Color = GoldSoft,
-    val divider: Color = Divider,
+    val background: Color,
+    val surface: Color,
+    val secondarySurface: Color,
+    val primaryText: Color,
+    val secondaryText: Color,
+    val mutedText: Color,
+    val accentGold: Color,
+    val goldSoft: Color,
+    val divider: Color,
+    val cardSurface: Color,
 )
 
 @Immutable
@@ -31,25 +33,68 @@ data class EntheosTypography(
     val tabLabel: androidx.compose.ui.text.TextStyle = TabLabel,
 )
 
-val LocalEntheosColors = staticCompositionLocalOf { EntheosColors() }
+val LightEntheosColors = EntheosColors(
+    background = LightBackground,
+    surface = LightSurface,
+    secondarySurface = LightSecondarySurf,
+    primaryText = LightPrimaryText,
+    secondaryText = LightSecondaryText,
+    mutedText = LightMutedText,
+    accentGold = LightAccentGold,
+    goldSoft = LightGoldSoft,
+    divider = LightDivider,
+    cardSurface = LightCardSurface,
+)
+
+val DarkEntheosColors = EntheosColors(
+    background = DarkBackground,
+    surface = DarkSurface,
+    secondarySurface = DarkSecondarySurf,
+    primaryText = DarkPrimaryText,
+    secondaryText = DarkSecondaryText,
+    mutedText = DarkMutedText,
+    accentGold = DarkAccentGold,
+    goldSoft = DarkGoldSoft,
+    divider = DarkDivider,
+    cardSurface = DarkCardSurface,
+)
+
+val LocalEntheosColors = staticCompositionLocalOf { LightEntheosColors }
 val LocalEntheosTypography = staticCompositionLocalOf { EntheosTypography() }
 
-private val EntheosMaterialColors = lightColorScheme(
-    primary = AccentGold,
-    onPrimary = PrimaryText,
-    background = WarmMarble,
-    onBackground = PrimaryText,
-    surface = Surface,
-    onSurface = PrimaryText,
-    surfaceVariant = SecondarySurface,
-    onSurfaceVariant = SecondaryText,
-    outline = Divider,
-    outlineVariant = MutedText,
+private val LightMaterialColors = lightColorScheme(
+    primary = LightAccentGold,
+    onPrimary = LightPrimaryText,
+    background = LightBackground,
+    onBackground = LightPrimaryText,
+    surface = LightSurface,
+    onSurface = LightPrimaryText,
+    surfaceVariant = LightSecondarySurf,
+    onSurfaceVariant = LightSecondaryText,
+    outline = LightDivider,
+    outlineVariant = LightMutedText,
+)
+
+private val DarkMaterialColors = darkColorScheme(
+    primary = DarkAccentGold,
+    onPrimary = DarkPrimaryText,
+    background = DarkBackground,
+    onBackground = DarkPrimaryText,
+    surface = DarkSurface,
+    onSurface = DarkPrimaryText,
+    surfaceVariant = DarkSecondarySurf,
+    onSurfaceVariant = DarkSecondaryText,
+    outline = DarkDivider,
+    outlineVariant = DarkMutedText,
 )
 
 @Composable
-fun EntheosTheme(content: @Composable () -> Unit) {
-    val entheosColors = EntheosColors()
+fun EntheosTheme(
+    darkTheme: Boolean = isSystemInDarkTheme(),
+    content: @Composable () -> Unit,
+) {
+    val entheosColors = if (darkTheme) DarkEntheosColors else LightEntheosColors
+    val materialColors = if (darkTheme) DarkMaterialColors else LightMaterialColors
     val entheosTypography = EntheosTypography()
 
     CompositionLocalProvider(
@@ -57,7 +102,7 @@ fun EntheosTheme(content: @Composable () -> Unit) {
         LocalEntheosTypography provides entheosTypography,
     ) {
         MaterialTheme(
-            colorScheme = EntheosMaterialColors,
+            colorScheme = materialColors,
             content = content,
         )
     }

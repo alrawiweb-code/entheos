@@ -1,6 +1,5 @@
 package com.alrawi.entheos.ui.screens
 
-import android.app.Application
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -14,7 +13,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -29,10 +27,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import com.alrawi.entheos.data.JournalDao
 import com.alrawi.entheos.data.JournalEntry
-import com.alrawi.entheos.data.SessionDao
-import com.alrawi.entheos.data.SessionHistory
 import com.alrawi.entheos.data.journalPrompts
-import com.alrawi.entheos.data.traditions
 import com.alrawi.entheos.ui.components.EntheosTextField
 import com.alrawi.entheos.ui.components.GoldDivider
 import com.alrawi.entheos.ui.theme.*
@@ -45,16 +40,9 @@ import java.time.format.DateTimeFormatter
 @HiltViewModel
 class JournalViewModel @Inject constructor(
     private val dao: JournalDao,
-    private val sessionDao: SessionDao
 ) : ViewModel() {
 
     val entries = dao.getAllEntries().stateIn(
-        viewModelScope,
-        SharingStarted.WhileSubscribed(5000),
-        emptyList()
-    )
-
-    val sessions = sessionDao.getAllSessions().stateIn(
         viewModelScope,
         SharingStarted.WhileSubscribed(5000),
         emptyList()
@@ -68,15 +56,11 @@ class JournalViewModel @Inject constructor(
     }
 }
 
-enum class JournalTab { REFLECTIONS, PRACTICE }
-
 @Composable
 fun JournalScreen(
     viewModel: JournalViewModel = hiltViewModel(),
 ) {
     val entries by viewModel.entries.collectAsState()
-    val sessions by viewModel.sessions.collectAsState()
-    var activeTab by remember { mutableStateOf(JournalTab.REFLECTIONS) }
 
     val currentPrompt = remember {
         journalPrompts[(System.currentTimeMillis() / 86400000 % journalPrompts.size).toInt()]
@@ -103,48 +87,20 @@ fun JournalScreen(
             .fillMaxSize()
             .padding(horizontal = 32.dp, vertical = 32.dp),
     ) {
-        // Header with Toggle
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = "JOURNAL",
-                style = Entheos.typography.labelUI,
-                color = MutedText,
-            )
-
-            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                Text(
-                    text = "REFLECTIONS",
-                    style = Entheos.typography.tabLabel,
-                    color = if (activeTab == JournalTab.REFLECTIONS) AccentGold else MutedText,
-                    modifier = Modifier.clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null
-                    ) { activeTab = JournalTab.REFLECTIONS }
-                )
-                Text(
-                    text = "PRACTICE",
-                    style = Entheos.typography.tabLabel,
-                    color = if (activeTab == JournalTab.PRACTICE) AccentGold else MutedText,
-                    modifier = Modifier.clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null
-                    ) { activeTab = JournalTab.PRACTICE }
-                )
-            }
-        }
+        // Header
+        Text(
+            text = "JOURNAL",
+            style = Entheos.typography.labelUI,
+            color = MutedText,
+        )
 
         Spacer(Modifier.height(8.dp))
 
-        if (activeTab == JournalTab.REFLECTIONS) {
-            Text(
-                text = "Reflections",
-                style = Entheos.typography.displayLarge,
-                color = PrimaryText,
-            )
+        Text(
+            text = "Reflections",
+            style = Entheos.typography.displayLarge,
+            color = PrimaryText,
+        )
 
         Spacer(Modifier.height(32.dp))
 
@@ -246,81 +202,6 @@ fun JournalScreen(
 
                 GoldDivider()
             }
-        }
-    } else {
-        PracticeHistoryView(sessions)
-    }
-    }
-}
-
-@Composable
-fun PracticeHistoryView(sessions: List<SessionHistory>) {
-    val totalSessions = sessions.size
-    val totalMinutes = sessions.sumOf { it.durationMinutes }
-
-    Text(
-        text = "History",
-        style = Entheos.typography.displayLarge,
-        color = PrimaryText,
-    )
-    
-    Spacer(Modifier.height(16.dp))
-
-    Text(
-        text = "$totalSessions Sessions • $totalMinutes Minutes Total",
-        style = Entheos.typography.headlineMedium.copy(
-            fontSize = 16.sp,
-            fontStyle = FontStyle.Normal
-        ),
-        color = AccentGold,
-    )
-
-    Spacer(Modifier.height(32.dp))
-    GoldDivider()
-    Spacer(Modifier.height(16.dp))
-
-    LazyColumn(modifier = Modifier.fillMaxWidth()) {
-        items(sessions, key = { it.id }) { session ->
-            val dateFormatted = try {
-                val dt = java.time.Instant.ofEpochMilli(session.timestamp)
-                    .atZone(java.time.ZoneId.systemDefault())
-                    .toLocalDateTime()
-                dt.format(DateTimeFormatter.ofPattern("d MMM yyyy · HH:mm"))
-            } catch (e: Exception) {
-                ""
-            }
-
-            val practiceName = traditions.flatMap { it.practices }.firstOrNull { it.id == session.practiceId }?.name ?: session.practiceId
-
-            Column(modifier = Modifier.padding(vertical = 12.dp)) {
-                Text(
-                    text = dateFormatted.uppercase(),
-                    style = Entheos.typography.tabLabel.copy(fontSize = 9.sp),
-                    color = MutedText,
-                )
-
-                Spacer(Modifier.height(6.dp))
-
-                Text(
-                    text = session.traditionName.uppercase(),
-                    style = Entheos.typography.tabLabel,
-                    color = AccentGold,
-                )
-                
-                Spacer(Modifier.height(4.dp))
-
-                Text(
-                    text = "$practiceName • ${session.durationMinutes}m",
-                    style = Entheos.typography.headlineMedium.copy(
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Light,
-                        fontStyle = FontStyle.Italic,
-                    ),
-                    color = SecondaryText,
-                )
-            }
-
-            GoldDivider()
         }
     }
 }

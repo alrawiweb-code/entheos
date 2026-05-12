@@ -103,10 +103,13 @@ fun TeacherDetailScreen(
             .padding(horizontal = 32.dp, vertical = 48.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        // Resolve composable color before DrawScope
+        val colorAccentGold = AccentGold
+
         // Gold circle ornament
         Canvas(modifier = Modifier.size(12.dp).alpha(headerAlpha)) {
             drawCircle(
-                color = AccentGold,
+                color = colorAccentGold,
                 radius = size.minDimension / 2f,
                 style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.dp.toPx()),
             )

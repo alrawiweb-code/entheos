@@ -79,6 +79,11 @@ fun TimerRing(
         label = "breathScale"
     )
 
+    // Resolve composable colors before entering DrawScope
+    val colorAccentGold = AccentGold
+    val colorGoldSoft = GoldSoft
+    val colorDivider = Divider
+
     Canvas(modifier = modifier.size(size)) {
         val center = Offset(this.size.width / 2f, this.size.height / 2f)
         
@@ -107,7 +112,7 @@ fun TimerRing(
             val alpha = baseAlpha * (1f - (i.toFloat() / numRings) * 0.4f) * (1.2f - normalizedBreath * 0.4f)
             
             drawCircle(
-                color = AccentGold.copy(alpha = alpha.coerceIn(0f, 1f)),
+                color = colorAccentGold.copy(alpha = alpha.coerceIn(0f, 1f)),
                 radius = ringRadius.coerceAtLeast(1f),
                 center = center,
                 style = Stroke(width = 0.5.dp.toPx())
@@ -116,7 +121,7 @@ fun TimerRing(
 
         // 2. Outer Track (fixed faint face)
         drawCircle(
-            color = Divider,
+            color = colorDivider,
             radius = outerRadius,
             center = center,
             style = Stroke(width = 0.3.dp.toPx())
@@ -127,7 +132,7 @@ fun TimerRing(
             width = 0.3.dp.toPx(),
             pathEffect = PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 4.dp.toPx()))
         )
-        val orbitColor = GoldSoft.copy(alpha = if (isRunning) 0.3f else 0.15f)
+        val orbitColor = colorGoldSoft.copy(alpha = if (isRunning) 0.3f else 0.15f)
         
         rotate(degrees = orbitAngle, pivot = center) {
             drawCircle(
@@ -141,7 +146,7 @@ fun TimerRing(
         // 4. Minute Progress (Orbiting Celestial Body)
         // Draw the minute orbit track (very faint)
         drawCircle(
-            color = Divider.copy(alpha = 0.15f),
+            color = colorDivider.copy(alpha = 0.15f),
             radius = minuteOrbitRadius,
             center = center,
             style = Stroke(width = 0.3.dp.toPx())
@@ -170,7 +175,7 @@ fun TimerRing(
                 val segAlpha = (ringAlpha * (1f - tailFraction) * 0.8f).coerceIn(0f, 1f)
                 
                 drawCircle(
-                    color = GoldSoft.copy(alpha = segAlpha),
+                    color = colorGoldSoft.copy(alpha = segAlpha),
                     radius = segRadius,
                     center = Offset(segX, segY)
                 )
@@ -186,8 +191,8 @@ fun TimerRing(
             drawCircle(
                 brush = Brush.radialGradient(
                     colors = listOf(
-                        GoldSoft.copy(alpha = 0.6f * ringAlpha),
-                        GoldSoft.copy(alpha = 0.1f * ringAlpha),
+                        colorGoldSoft.copy(alpha = 0.6f * ringAlpha),
+                        colorGoldSoft.copy(alpha = 0.1f * ringAlpha),
                         Color.Transparent
                     ),
                     center = orbCenter,
@@ -199,7 +204,7 @@ fun TimerRing(
             
             // Solid core for the minute orb
             drawCircle(
-                color = GoldSoft.copy(alpha = ringAlpha.coerceIn(0f, 1f)),
+                color = colorGoldSoft.copy(alpha = ringAlpha.coerceIn(0f, 1f)),
                 radius = 1.5.dp.toPx(),
                 center = orbCenter
             )
@@ -215,7 +220,7 @@ fun TimerRing(
         
         // Background track for the session progress
         drawArc(
-            color = Divider.copy(alpha = 0.1f),
+            color = colorDivider.copy(alpha = 0.1f),
             startAngle = -90f,
             sweepAngle = 360f,
             useCenter = false,
@@ -226,7 +231,7 @@ fun TimerRing(
 
         // The actual session progress solid fill
         drawArc(
-            color = AccentGold.copy(alpha = ringAlpha * 0.5f),
+            color = colorAccentGold.copy(alpha = ringAlpha * 0.5f),
             startAngle = -90f,
             sweepAngle = animatedProgress * 360f,
             useCenter = false,
@@ -247,8 +252,8 @@ fun TimerRing(
             drawCircle(
                 brush = Brush.radialGradient(
                     colors = listOf(
-                        AccentGold.copy(alpha = ringAlpha * 0.6f), // Slightly brighter center
-                        AccentGold.copy(alpha = ringAlpha * 0.1f),
+                        colorAccentGold.copy(alpha = ringAlpha * 0.6f), // Slightly brighter center
+                        colorAccentGold.copy(alpha = ringAlpha * 0.1f),
                         Color.Transparent
                     ),
                     center = tipCenter,
@@ -260,7 +265,7 @@ fun TimerRing(
             
             // Bright core dot
             drawCircle(
-                color = GoldSoft.copy(alpha = (ringAlpha * 1.5f).coerceIn(0f, 1f)),
+                color = colorGoldSoft.copy(alpha = (ringAlpha * 1.5f).coerceIn(0f, 1f)),
                 radius = 2.5.dp.toPx(), // Increased from 1.dp
                 center = tipCenter
             )

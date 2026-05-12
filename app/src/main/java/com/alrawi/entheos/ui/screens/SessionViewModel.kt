@@ -14,10 +14,13 @@ import com.alrawi.entheos.data.TimerSound
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -151,7 +154,7 @@ class SessionViewModel @Inject constructor(
     }
 
     fun previewTimerSound(timerSound: TimerSound) {
-        audioManager.startTimerPreview(timerSound)
+        audioManager.startTimerPreview(timerSound, viewModelScope)
     }
 
     fun stopPreview() {
@@ -162,12 +165,33 @@ class SessionViewModel @Inject constructor(
 
     val guidedMinDurationSeconds: StateFlow<Int> = MutableStateFlow(0).asStateFlow() // Future guided
 
+    private val _extensionHistory = MutableStateFlow<List<Int>>(emptyList())
+    val canUndoExtension: StateFlow<Boolean> = _extensionHistory.map { it.isNotEmpty() }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
+
     fun extendSession(minutes: Int) {
         val added = minutes * 60
         _remainingSeconds.value += added
         _totalSeconds.value += added
         targetEndTime += added * 1000L
         durationMinutes += minutes
+        _extensionHistory.value = _extensionHistory.value + minutes
+        rescheduleChimes()
+    }
+
+    fun undoExtension() {
+        val history = _extensionHistory.value
+        if (history.isEmpty()) return
+        
+        val lastMins = history.last()
+        val removed = lastMins * 60
+        
+        _remainingSeconds.value = (_remainingSeconds.value - removed).coerceAtLeast(1)
+        _totalSeconds.value = (_totalSeconds.value - removed).coerceAtLeast(1)
+        targetEndTime -= removed * 1000L
+        durationMinutes = (durationMinutes - lastMins).coerceAtLeast(1)
+        
+        _extensionHistory.value = history.dropLast(1)
         rescheduleChimes()
     }
 

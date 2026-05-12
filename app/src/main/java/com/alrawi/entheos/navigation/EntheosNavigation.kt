@@ -3,14 +3,18 @@ package com.alrawi.entheos.navigation
 import androidx.compose.animation.*
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
+import com.alrawi.entheos.data.StudyProgressManager
+import com.alrawi.entheos.data.ThemeManager
 import com.alrawi.entheos.ui.screens.*
 import com.alrawi.entheos.ui.theme.CROSSFADE_DURATION
 import com.alrawi.entheos.ui.theme.EntheosCurve
+import kotlinx.coroutines.launch
 import java.net.URLDecoder
 import java.net.URLEncoder
 
@@ -22,6 +26,7 @@ object Routes {
     const val STUDY_COURSE = "study_course/{traditionId}"
     const val STUDY_LESSON = "study_lesson/{traditionId}/{moduleId}/{lessonId}"
     const val JOURNAL = "journal"
+    const val YOU = "you"
     const val SESSION = "session/{traditionName}/{practiceId}/{duration}"
     const val TEACHER_DETAIL = "teacher/{teacherName}/{traditionId}"
 
@@ -42,6 +47,8 @@ object Routes {
 @Composable
 fun EntheosNavHost(
     navController: NavHostController,
+    studyProgressManager: StudyProgressManager,
+    themeManager: ThemeManager,
 ) {
     NavHost(
         navController = navController,
@@ -107,6 +114,7 @@ fun EntheosNavHost(
             val traditionId = backStackEntry.arguments?.getString("traditionId") ?: ""
             StudyCourseScreen(
                 traditionId = traditionId,
+                studyProgressManager = studyProgressManager,
                 onBack = { navController.popBackStack() },
                 onLessonSelected = { moduleId, lessonId ->
                     navController.navigate(Routes.studyLesson(traditionId, moduleId, lessonId))
@@ -125,17 +133,33 @@ fun EntheosNavHost(
             val traditionId = backStackEntry.arguments?.getString("traditionId") ?: ""
             val moduleId = backStackEntry.arguments?.getString("moduleId") ?: ""
             val lessonId = backStackEntry.arguments?.getString("lessonId") ?: ""
+            val scope = rememberCoroutineScope()
             StudyLessonScreen(
                 traditionId = traditionId,
                 moduleId = moduleId,
                 lessonId = lessonId,
                 onBack = { navController.popBackStack() },
-                onComplete = { navController.popBackStack() }
+                onComplete = { completedLessonId ->
+                    scope.launch {
+                        studyProgressManager.markLessonCompleted(completedLessonId)
+                    }
+                    navController.popBackStack()
+                }
             )
         }
 
         composable(Routes.JOURNAL) {
             JournalScreen()
+        }
+
+        composable(Routes.YOU) {
+            YouScreen(
+                studyProgressManager = studyProgressManager,
+                themeManager = themeManager,
+                onTraditionSelected = { traditionId ->
+                    navController.navigate(Routes.studyCourse(traditionId))
+                },
+            )
         }
 
         composable(

@@ -104,6 +104,9 @@ private fun AnimatedTreeRoot(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier.padding(bottom = 8.dp),
     ) {
+        // Resolve composable colors before DrawScope
+        val colorAccentGold = AccentGold
+
         // Gold-bordered circle with bloom glow
         Canvas(modifier = Modifier.size(8.dp)) {
             // Bloom halo
@@ -111,7 +114,7 @@ private fun AnimatedTreeRoot(
                 drawCircle(
                     brush = Brush.radialGradient(
                         colors = listOf(
-                            AccentGold.copy(alpha = rootBloom.value * 0.35f),
+                            colorAccentGold.copy(alpha = rootBloom.value * 0.35f),
                             Color.Transparent,
                         ),
                         radius = size.minDimension * 3f,
@@ -120,7 +123,7 @@ private fun AnimatedTreeRoot(
                 )
             }
             drawCircle(
-                color = AccentGold.copy(alpha = alpha),
+                color = colorAccentGold.copy(alpha = alpha),
                 radius = size.minDimension / 2f,
                 style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.dp.toPx()),
             )
@@ -213,6 +216,11 @@ private fun AnimatedBranch(
         val lineHeight = 48.dp
         val isDashed = depth > 0
 
+        // Resolve composable colors before DrawScope lambdas
+        val colorAccentGold = AccentGold
+        val colorGoldSoft = GoldSoft
+        val colorMutedText = MutedText
+
         Box(
             contentAlignment = Alignment.TopCenter,
             modifier = Modifier
@@ -234,8 +242,8 @@ private fun AnimatedBranch(
                     drawCircle(
                         brush = Brush.radialGradient(
                             colors = listOf(
-                                AccentGold.copy(alpha = 0.3f),
-                                AccentGold.copy(alpha = 0.08f),
+                                colorAccentGold.copy(alpha = 0.3f),
+                                colorAccentGold.copy(alpha = 0.08f),
                                 Color.Transparent,
                             ),
                             center = Offset(centerX, tipY),
@@ -247,7 +255,7 @@ private fun AnimatedBranch(
 
                     // Bright core dot
                     drawCircle(
-                        color = GoldSoft.copy(alpha = 0.7f),
+                        color = colorGoldSoft.copy(alpha = 0.7f),
                         radius = 1.dp.toPx(),
                         center = Offset(centerX, tipY),
                     )
@@ -263,7 +271,7 @@ private fun AnimatedBranch(
                 val lineEnd = size.height * lineProgress
                 if (isDashed) {
                     drawLine(
-                        color = MutedText.copy(alpha = 0.5f),
+                        color = colorMutedText.copy(alpha = 0.5f),
                         start = Offset(size.width / 2, 0f),
                         end = Offset(size.width / 2, lineEnd),
                         strokeWidth = 0.3.dp.toPx(),
@@ -273,7 +281,7 @@ private fun AnimatedBranch(
                     )
                 } else {
                     drawLine(
-                        color = MutedText.copy(alpha = 0.5f),
+                        color = colorMutedText.copy(alpha = 0.5f),
                         start = Offset(size.width / 2, 0f),
                         end = Offset(size.width / 2, lineEnd),
                         strokeWidth = 0.3.dp.toPx(),
@@ -433,14 +441,18 @@ private fun InteractiveNodeCircle(
         else -> nodeAlpha * 0.5f
     }
 
+    // Resolve composable colors before DrawScope
+    val colorAccentGold = AccentGold
+    val colorGoldSoft = GoldSoft
+
     Canvas(modifier = Modifier.size(circleSize)) {
         // Bloom halo — soft radial glow behind the circle
         if (bloomValue > 0f) {
             drawCircle(
                 brush = Brush.radialGradient(
                     colors = listOf(
-                        AccentGold.copy(alpha = bloomValue * 0.4f),
-                        AccentGold.copy(alpha = bloomValue * 0.1f),
+                        colorAccentGold.copy(alpha = bloomValue * 0.4f),
+                        colorAccentGold.copy(alpha = bloomValue * 0.1f),
                         Color.Transparent,
                     ),
                     radius = size.minDimension * 3.5f,
@@ -452,13 +464,13 @@ private fun InteractiveNodeCircle(
         // The circle itself
         if (depth == 0) {
             drawCircle(
-                color = AccentGold.copy(alpha = strokeAlpha),
+                color = colorAccentGold.copy(alpha = strokeAlpha),
                 radius = size.minDimension / 2f,
                 style = androidx.compose.ui.graphics.drawscope.Stroke(width = 0.5.dp.toPx()),
             )
         } else {
             drawCircle(
-                color = (if (hasDetails) AccentGold else GoldSoft).copy(alpha = strokeAlpha),
+                color = (if (hasDetails) colorAccentGold else colorGoldSoft).copy(alpha = strokeAlpha),
                 radius = size.minDimension / 2f,
             )
         }

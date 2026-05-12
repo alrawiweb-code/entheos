@@ -32,7 +32,7 @@ import kotlinx.coroutines.launch
 import kotlin.math.absoluteValue
 import kotlin.math.roundToInt
 
-private val ITEM_WIDTH = 160.dp
+private val ITEM_WIDTH = 200.dp
 private const val FRICTION = 0.94f
 private const val MIN_VELOCITY = 250f
 private const val SNAP_DURATION = 300
@@ -197,7 +197,7 @@ fun <T> TactileTraditionStrip(
                             fontWeight = if (isFocused) FontWeight.Bold else FontWeight.Normal,
                             letterSpacing = 1.sp
                         ),
-                        color = if (isFocused) Color(0xFF5D4017) else Color(0xFF000000),
+                        color = if (isFocused) AccentGold else PrimaryText,
                         textAlign = TextAlign.Center
                     )
                 }
@@ -207,7 +207,7 @@ fun <T> TactileTraditionStrip(
         // Glass Lens Slab - Border-only frame for transparency and depth
         Box(
             modifier = Modifier
-                .size(width = 152.dp, height = 54.dp)
+                .size(width = 190.dp, height = 54.dp)
                 .align(Alignment.Center)
                 .scale(pulseScale.value)
                 // Outer structural rim
@@ -215,9 +215,9 @@ fun <T> TactileTraditionStrip(
                     width = 3.dp,
                     brush = Brush.verticalGradient(
                         colors = listOf(
-                            Color.White.copy(alpha = 0.8f),
+                            Surface.copy(alpha = 0.8f),
                             AccentGold.copy(alpha = 0.3f),
-                            Color.White.copy(alpha = 0.5f),
+                            Surface.copy(alpha = 0.5f),
                         )
                     ),
                     shape = RoundedCornerShape(16.dp)
@@ -228,7 +228,7 @@ fun <T> TactileTraditionStrip(
                     width = 0.8.dp,
                     brush = Brush.verticalGradient(
                         colors = listOf(
-                            Color.White.copy(alpha = 0.4f),
+                            Surface.copy(alpha = 0.4f),
                             Color.Transparent,
                             AccentGold.copy(alpha = 0.2f)
                         )
@@ -247,7 +247,7 @@ fun <T> TactileTraditionStrip(
                         Brush.horizontalGradient(
                             colors = listOf(
                                 Color.Transparent,
-                                Color.White.copy(alpha = 0.6f),
+                                Surface.copy(alpha = 0.6f),
                                 Color.Transparent,
                             )
                         ),

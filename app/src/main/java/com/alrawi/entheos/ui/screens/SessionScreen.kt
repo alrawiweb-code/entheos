@@ -420,21 +420,59 @@ fun SessionScreen(
                 enter = fadeIn(tween(300)) + expandVertically(),
                 exit = fadeOut(tween(300)) + shrinkVertically()
             ) {
+                val canUndo by viewModel.canUndoExtension.collectAsState()
+
                 Row(
                     modifier = Modifier.padding(top = 16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(16.dp)
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    listOf(5, 10, 15).forEach { mins ->
+                    // +1 MIN
+                    Text(
+                        text = "+ 1 MIN",
+                        style = Entheos.typography.labelUI,
+                        color = SecondaryText,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(SecondarySurface)
+                            .clickable {
+                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                viewModel.extendSession(1)
+                            }
+                            .padding(horizontal = 16.dp, vertical = 8.dp)
+                    )
+
+                    // +5 MIN
+                    Text(
+                        text = "+ 5 MIN",
+                        style = Entheos.typography.labelUI,
+                        color = SecondaryText,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(SecondarySurface)
+                            .clickable {
+                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                viewModel.extendSession(5)
+                            }
+                            .padding(horizontal = 16.dp, vertical = 8.dp)
+                    )
+
+                    // UNDO — only visible when there's something to undo
+                    AnimatedVisibility(
+                        visible = canUndo,
+                        enter = fadeIn(tween(200)) + expandHorizontally(),
+                        exit = fadeOut(tween(200)) + shrinkHorizontally(),
+                    ) {
                         Text(
-                            text = "+ $mins MIN",
+                            text = "UNDO",
                             style = Entheos.typography.labelUI,
-                            color = SecondaryText,
+                            color = AccentGold,
                             modifier = Modifier
                                 .clip(RoundedCornerShape(16.dp))
                                 .background(SecondarySurface)
                                 .clickable {
-                                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                    viewModel.extendSession(mins)
+                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    viewModel.undoExtension()
                                 }
                                 .padding(horizontal = 16.dp, vertical = 8.dp)
                         )

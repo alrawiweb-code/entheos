@@ -81,7 +81,7 @@ fun <T> VerticalTactileStrip(
 
         val isIdle by remember { derivedStateOf { !isDragging && !offset.isRunning } }
         val nonFocusedVisibility by animateFloatAsState(
-            targetValue = if (isIdle) 0f else 1f,
+            targetValue = if (isIdle) 0.35f else 1f,
             animationSpec = tween(300),
             label = "nonFocusedVisibility"
         )
@@ -278,9 +278,9 @@ fun <T> VerticalTactileStrip(
                     width = 3.dp,
                     brush = Brush.verticalGradient(
                         colors = listOf(
-                            Color.White.copy(alpha = 0.8f),
+                            Surface.copy(alpha = 0.8f),
                             AccentGold.copy(alpha = 0.3f),
-                            Color.White.copy(alpha = 0.5f),
+                            Surface.copy(alpha = 0.5f),
                         )
                     ),
                     shape = RoundedCornerShape(18.dp)
@@ -291,7 +291,7 @@ fun <T> VerticalTactileStrip(
                     width = 0.8.dp,
                     brush = Brush.verticalGradient(
                         colors = listOf(
-                            Color.White.copy(alpha = 0.4f),
+                            Surface.copy(alpha = 0.4f),
                             Color.Transparent,
                             AccentGold.copy(alpha = 0.2f)
                         )
@@ -310,7 +310,7 @@ fun <T> VerticalTactileStrip(
                         Brush.horizontalGradient(
                             colors = listOf(
                                 Color.Transparent,
-                                Color.White.copy(alpha = 0.7f),
+                                Surface.copy(alpha = 0.7f),
                                 Color.Transparent,
                             )
                         ),

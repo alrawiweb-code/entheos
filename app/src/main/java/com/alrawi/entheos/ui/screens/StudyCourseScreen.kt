@@ -1,15 +1,19 @@
 package com.alrawi.entheos.ui.screens
 
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.animation.animateContentSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.MenuBook
@@ -32,17 +36,22 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.alrawi.entheos.data.StudyCourse
+import com.alrawi.entheos.data.StudyProgressManager
 import com.alrawi.entheos.data.studyCourses
 import com.alrawi.entheos.ui.theme.*
 
 @Composable
 fun StudyCourseScreen(
     traditionId: String,
+    studyProgressManager: StudyProgressManager,
     onBack: () -> Unit,
     onLessonSelected: (String, String) -> Unit,
 ) {
     val course = remember(traditionId) { studyCourses.find { it.traditionId == traditionId } }
     var selectedTab by remember { mutableStateOf("Path") }
+
+    // Collect completed lesson IDs from persistence
+    val completedLessonIds by studyProgressManager.completedLessonIds.collectAsState(initial = emptySet())
 
     if (course == null) {
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -50,6 +59,14 @@ fun StudyCourseScreen(
         }
         return
     }
+
+    // Calculate real progress
+    val progress = studyProgressManager.calculateProgress(course, completedLessonIds)
+    val animatedProgress by animateFloatAsState(
+        targetValue = progress,
+        animationSpec = tween(durationMillis = 600, easing = EntheosCurve),
+        label = "courseProgress"
+    )
 
     Column(
         modifier = Modifier
@@ -101,7 +118,6 @@ fun StudyCourseScreen(
             Spacer(Modifier.height(16.dp))
 
             // ── Progress Bar ──
-            val progress = 0.25f // Mock progress
             Column {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -113,7 +129,7 @@ fun StudyCourseScreen(
                         color = MutedText
                     )
                     Text(
-                        text = "${(progress * 100).toInt()}%",
+                        text = "${(animatedProgress * 100).toInt()}%",
                         style = Entheos.typography.labelUI.copy(fontSize = 10.sp),
                         color = AccentGold
                     )
@@ -128,7 +144,7 @@ fun StudyCourseScreen(
                 ) {
                     Box(
                         modifier = Modifier
-                            .fillMaxWidth(progress)
+                            .fillMaxWidth(animatedProgress)
                             .height(2.dp)
                             .clip(RoundedCornerShape(1.dp))
                             .background(AccentGold)
@@ -161,7 +177,7 @@ fun StudyCourseScreen(
         // ── Content ──
         Box(modifier = Modifier.weight(1f)) {
             if (selectedTab == "Path") {
-                PathContent(course, onLessonSelected)
+                PathContent(course, completedLessonIds, studyProgressManager, onLessonSelected)
             } else {
                 LibraryContent(course)
             }
@@ -199,6 +215,8 @@ private fun CourseTab(
 @Composable
 private fun PathContent(
     course: StudyCourse,
+    completedLessonIds: Set<String>,
+    studyProgressManager: StudyProgressManager,
     onLessonSelected: (String, String) -> Unit
 ) {
     LazyColumn(
@@ -207,20 +225,74 @@ private fun PathContent(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         items(course.modules) { module ->
+            val completedInModule = module.lessons.count { it.id in completedLessonIds }
+            val totalInModule = module.lessons.size
+            val moduleProgress = studyProgressManager.calculateModuleProgress(module, completedLessonIds)
+            val isModuleComplete = completedInModule == totalInModule && totalInModule > 0
+
+            val animatedModuleProgress by animateFloatAsState(
+                targetValue = moduleProgress,
+                animationSpec = tween(durationMillis = 500, easing = EntheosCurve),
+                label = "moduleProgress_${module.id}"
+            )
+
             Column {
-                Text(
-                    text = module.title,
-                    style = Entheos.typography.headlineMedium.copy(
-                        fontSize = 17.sp,
-                        lineHeight = 22.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        letterSpacing = 0.5.sp
-                    ),
-                    color = PrimaryText,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
+                // ── Module Header with completion info ──
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    // Module title
+                    Text(
+                        text = module.title,
+                        style = Entheos.typography.headlineMedium.copy(
+                            fontSize = 17.sp,
+                            lineHeight = 22.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            letterSpacing = 0.5.sp
+                        ),
+                        color = if (isModuleComplete) AccentGold else PrimaryText,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f)
+                    )
+
+                    Spacer(Modifier.width(8.dp))
+
+                    // Completion fraction badge
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        if (isModuleComplete) {
+                            Box(
+                                modifier = Modifier
+                                    .size(16.dp)
+                                    .clip(CircleShape)
+                                    .background(AccentGold),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Check,
+                                    contentDescription = "Module Complete",
+                                    tint = Color.White,
+                                    modifier = Modifier.size(10.dp)
+                                )
+                            }
+                        }
+                        Text(
+                            text = "$completedInModule/$totalInModule",
+                            style = Entheos.typography.labelUI.copy(
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Medium
+                            ),
+                            color = if (isModuleComplete) AccentGold else MutedText
+                        )
+                    }
+                }
+
                 Spacer(Modifier.height(2.dp))
+
                 Text(
                     text = module.description,
                     style = Entheos.typography.bodyReading.copy(
@@ -230,13 +302,35 @@ private fun PathContent(
                     ),
                     color = SecondaryText
                 )
+
+                Spacer(Modifier.height(6.dp))
+
+                // ── Module-level mini progress bar ──
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(2.dp)
+                        .clip(RoundedCornerShape(1.dp))
+                        .background(Divider.copy(alpha = 0.5f))
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth(animatedModuleProgress)
+                            .height(2.dp)
+                            .clip(RoundedCornerShape(1.dp))
+                            .background(AccentGold)
+                    )
+                }
+
                 Spacer(Modifier.height(14.dp))
 
                 module.lessons.forEach { lesson ->
+                    val isLessonCompleted = lesson.id in completedLessonIds
                     LessonCard(
                         title = lesson.title,
                         subtitle = lesson.subtitle,
                         duration = lesson.durationMinutes,
+                        isCompleted = isLessonCompleted,
                         onClick = { onLessonSelected(module.id, lesson.id) }
                     )
                     Spacer(Modifier.height(8.dp))
@@ -251,6 +345,7 @@ private fun LessonCard(
     title: String,
     subtitle: String,
     duration: Int,
+    isCompleted: Boolean = false,
     onClick: () -> Unit
 ) {
     Surface(
@@ -258,26 +353,40 @@ private fun LessonCard(
             .fillMaxWidth()
             .clickable(onClick = onClick),
         shape = RoundedCornerShape(12.dp),
-        color = Color(0xFFFAF8F5), // Slightly off-white
+        color = if (isCompleted) CardSurface else CardSurface,
         shadowElevation = 1.dp
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .then(
+                    if (isCompleted) {
+                        Modifier.border(
+                            width = 0.5.dp,
+                            color = AccentGold.copy(alpha = 0.3f),
+                            shape = RoundedCornerShape(12.dp)
+                        )
+                    } else Modifier
+                )
                 .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
+            // Icon — checkmark for completed, play for pending
             Box(
                 modifier = Modifier
                     .size(40.dp)
                     .clip(RoundedCornerShape(8.dp))
-                    .background(Color.White)
-                    .border(0.5.dp, Divider, RoundedCornerShape(8.dp)),
+                    .background(if (isCompleted) AccentGold.copy(alpha = 0.12f) else SecondarySurface)
+                    .border(
+                        0.5.dp,
+                        if (isCompleted) AccentGold.copy(alpha = 0.3f) else Divider,
+                        RoundedCornerShape(8.dp)
+                    ),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = Icons.Default.PlayArrow,
-                    contentDescription = "Start Lesson",
+                    imageVector = if (isCompleted) Icons.Default.Check else Icons.Default.PlayArrow,
+                    contentDescription = if (isCompleted) "Completed" else "Start Lesson",
                     tint = AccentGold,
                     modifier = Modifier.size(20.dp)
                 )
@@ -307,11 +416,23 @@ private fun LessonCard(
                 )
             }
 
-            Text(
-                text = "$duration m",
-                style = Entheos.typography.labelUI.copy(fontSize = 10.sp),
-                color = MutedText
-            )
+            // Status label — "Completed" or duration
+            if (isCompleted) {
+                Text(
+                    text = "Done",
+                    style = Entheos.typography.labelUI.copy(
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.Medium
+                    ),
+                    color = AccentGold
+                )
+            } else {
+                Text(
+                    text = "$duration m",
+                    style = Entheos.typography.labelUI.copy(fontSize = 10.sp),
+                    color = MutedText
+                )
+            }
         }
     }
 }

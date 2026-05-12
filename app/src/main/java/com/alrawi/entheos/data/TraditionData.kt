@@ -12,7 +12,7 @@ data class Practice(
     val id: String,
     val name: String,
     val description: String,
-    val durations: List<Int>, // minutes
+    val durations: List<Int> = listOf(3, 5, 10, 15, 20, 30, 45, 60), // minutes
     val guidingSentence: String,
     val instructionalNote: String,
 )
@@ -28,7 +28,6 @@ val traditions = listOf(
                 id = "atma_vichara",
                 name = "Self-Inquiry",
                 description = "Atma Vichara — tracing the 'I' to its source",
-                durations = listOf(5, 10, 15, 20),
                 guidingSentence = "Ask yourself: Who am I? Let every answer dissolve.",
                 instructionalNote = "Do not answer the question intellectually. Let it turn inward until the questioner dissolves."
             ),
@@ -36,7 +35,6 @@ val traditions = listOf(
                 id = "neti_neti",
                 name = "Neti Neti",
                 description = "Not this, not this — negation of the false",
-                durations = listOf(10, 15, 20),
                 guidingSentence = "Whatever can be observed is not you. Rest in what remains.",
                 instructionalNote = "Observe each thought, sensation, and identity. Gently negate it. What cannot be negated is the Self."
             ),
@@ -44,7 +42,6 @@ val traditions = listOf(
                 id = "witness",
                 name = "Witness Meditation",
                 description = "Abiding as the silent observer",
-                durations = listOf(5, 10, 15, 20),
                 guidingSentence = "You are the awareness in which all experience arises and passes.",
                 instructionalNote = "Simply observe. Do not follow, resist, or interpret. Remain as the witness."
             ),
@@ -60,7 +57,6 @@ val traditions = listOf(
                 id = "anapanasati",
                 name = "Ānāpānasati",
                 description = "Mindfulness of breathing",
-                durations = listOf(5, 10, 15, 20),
                 guidingSentence = "Breathe in, knowing you breathe in. Breathe out, knowing you breathe out.",
                 instructionalNote = "Rest your attention at the nostrils. When the mind wanders, gently return. No force."
             ),
@@ -68,7 +64,6 @@ val traditions = listOf(
                 id = "body_scanning",
                 name = "Body Scanning",
                 description = "Systematic awareness of sensation",
-                durations = listOf(10, 15, 20),
                 guidingSentence = "Move your attention slowly from the crown of the head to the soles of the feet.",
                 instructionalNote = "Observe each sensation — pleasant, unpleasant, or neutral — with equanimity. Do not react."
             ),
@@ -76,7 +71,6 @@ val traditions = listOf(
                 id = "noting",
                 name = "Noting Practice",
                 description = "Gentle mental labeling of experience",
-                durations = listOf(5, 10, 15),
                 guidingSentence = "Note what arises: thinking, feeling, hearing. Then let it pass.",
                 instructionalNote = "Use soft mental labels. The label is a whisper, not a command. Return to bare awareness between notes."
             ),
@@ -92,7 +86,6 @@ val traditions = listOf(
                 id = "dhikr",
                 name = "Dhikr",
                 description = "Remembrance through sacred repetition",
-                durations = listOf(5, 10, 15, 20),
                 guidingSentence = "Let the Name fill you until there is no room for anything else.",
                 instructionalNote = "Repeat the sacred phrase silently. Let it descend from the tongue to the heart. Breathe with it."
             ),
@@ -100,7 +93,6 @@ val traditions = listOf(
                 id = "muraqaba",
                 name = "Murāqaba",
                 description = "Contemplative watchfulness of the heart",
-                durations = listOf(10, 15, 20),
                 guidingSentence = "Sit before the Presence. You are seen before you see.",
                 instructionalNote = "Close your eyes. Place your attention in the heart. Wait, without expectation, for what comes."
             ),
@@ -108,7 +100,6 @@ val traditions = listOf(
                 id = "whirling",
                 name = "Whirling Meditation",
                 description = "Turning as the axis of stillness",
-                durations = listOf(10, 15),
                 guidingSentence = "The body turns. The center is still. You are the center.",
                 instructionalNote = "This practice is traditionally done standing. If seated, visualize the turning within. Let dizziness become clarity."
             ),
@@ -124,7 +115,6 @@ val traditions = listOf(
                 id = "zazen",
                 name = "Zazen",
                 description = "Shikantaza — just sitting, nothing else",
-                durations = listOf(5, 10, 15, 20),
                 guidingSentence = "Sit down and quietly close your eyes. Let go of all involvement.",
                 instructionalNote = "Ensure your posture is upright yet relaxed. Breathe deliberately from the hara."
             ),
@@ -132,7 +122,6 @@ val traditions = listOf(
                 id = "kinhin",
                 name = "Kinhin",
                 description = "Walking meditation between sittings",
-                durations = listOf(5, 10),
                 guidingSentence = "Each step is complete. There is nowhere to arrive.",
                 instructionalNote = "Walk slowly in a circle. Synchronize breath and step. Eyes lowered, gaze soft."
             ),
@@ -140,7 +129,6 @@ val traditions = listOf(
                 id = "koan",
                 name = "Koan Practice",
                 description = "A question that breaks the thinking mind",
-                durations = listOf(10, 15, 20),
                 guidingSentence = "What was your original face before your parents were born?",
                 instructionalNote = "Do not think about the koan. Become the koan. Let it sit in your belly like a hot iron ball."
             ),
@@ -156,7 +144,6 @@ val traditions = listOf(
                 id = "centering_prayer",
                 name = "Centering Prayer",
                 description = "Resting in God beyond words and thoughts",
-                durations = listOf(10, 15, 20),
                 guidingSentence = "Be still and know. Let your sacred word be the gentle return.",
                 instructionalNote = "Choose a sacred word. When thoughts arise, gently return to it. Consent to God's presence and action."
             ),
@@ -164,7 +151,6 @@ val traditions = listOf(
                 id = "lectio_divina",
                 name = "Lectio Divina",
                 description = "Sacred reading as contemplative prayer",
-                durations = listOf(10, 15, 20),
                 guidingSentence = "Read slowly. Let one word or phrase arrest you. Stay there.",
                 instructionalNote = "Read, reflect, respond, rest. Do not study — receive. Let the text read you."
             ),
@@ -172,7 +158,6 @@ val traditions = listOf(
                 id = "jesus_prayer",
                 name = "The Jesus Prayer",
                 description = "Lord Jesus Christ, have mercy on me",
-                durations = listOf(5, 10, 15, 20),
                 guidingSentence = "Let the prayer descend from the mind into the heart with each breath.",
                 instructionalNote = "Inhale: Lord Jesus Christ, Son of God. Exhale: Have mercy on me. Let it become as natural as breathing."
             ),
